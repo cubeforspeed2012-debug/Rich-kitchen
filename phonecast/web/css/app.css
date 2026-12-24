@@ -1,0 +1,709 @@
+/* PhoneCast — оформление.
+   Фон намеренно почти чёрный: на AMOLED-экране S25 Ultra чёрные пиксели
+   физически не горят, так что дашборд можно держать открытым часами. */
+
+:root {
+  --bg: #06080c;
+  --card: #0e1219;
+  --card-2: #141a24;
+  --line: #1f2733;
+  --text: #e8edf5;
+  --muted: #7d8899;
+  --dim: #4d5665;
+
+  --accent: #37e0b0;
+  --accent-dim: #1d8f70;
+  --warn: #ffb44d;
+  --bad: #ff5f6d;
+  --cool: #58a6ff;
+
+  --radius: 18px;
+  --gap: 14px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI Variable", "Segoe UI", Roboto,
+    "Helvetica Neue", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  min-height: 100dvh;
+  padding-bottom: calc(24px + var(--safe-bottom));
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ------------------------------- шапка ------------------------------ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(10px + var(--safe-top)) 16px 10px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: center; gap: 9px; }
+
+.brand-name {
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  font-size: 15px;
+}
+
+.dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--dim);
+  box-shadow: 0 0 0 0 transparent;
+  transition: background .25s, box-shadow .25s;
+}
+.dot.is-live {
+  background: var(--accent);
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.dot.is-bad { background: var(--bad); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--bad) 55%, transparent); }
+.dot.is-wait { background: var(--warn); animation: pulse 1.1s ease-in-out infinite; }
+
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+
+.topbar-meta {
+  flex: 1;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.icon-btn {
+  flex: none;
+  width: 34px; height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-btn:active { background: var(--card-2); }
+
+/* ------------------------------- сетка ------------------------------ */
+main {
+  padding: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pill {
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  max-width: 58%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pill.is-on { color: var(--accent); border-color: var(--accent-dim); }
+.pill.is-bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+
+/* ------------------------------- часы ------------------------------- */
+.clock-card { text-align: center; padding: 22px 16px 18px; }
+
+.clock {
+  font-size: clamp(56px, 19vw, 96px);
+  font-weight: 250;
+  letter-spacing: -2px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-sec {
+  font-size: 0.36em;
+  font-weight: 400;
+  color: var(--accent);
+  margin-left: 0.14em;
+  vertical-align: 0.9em;
+  letter-spacing: 0;
+}
+
+.clock-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sep { opacity: .4; margin: 0 7px; }
+
+/* ----------------------------- кнопка звука ------------------------- */
+.big-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.big-btn:active { background: #1a2130; }
+.big-btn.is-live { border-color: var(--accent-dim); }
+
+.big-btn-icon {
+  flex: none;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-size: 17px;
+}
+.big-btn.is-live .big-btn-icon {
+  background: color-mix(in srgb, var(--bad) 16%, transparent);
+  color: var(--bad);
+}
+
+.big-btn-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.big-btn-text strong { font-size: 15.5px; font-weight: 600; }
+.big-btn-text small { font-size: 12.5px; color: var(--muted); }
+
+/* ---------------------------- индикатор уровня ---------------------- */
+.meter {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin: 14px 0 4px;
+}
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--cool) 72%, var(--warn));
+  transition: width .08s linear;
+}
+
+/* ------------------------------ слайдеры ---------------------------- */
+.row { margin-top: 16px; }
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+.slider-label .num { color: var(--text); font-size: 13.5px; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent-dim);
+}
+input[type="range"]::-moz-range-track {
+  height: 5px; border-radius: 999px;
+  background: var(--card-2); border: 1px solid var(--line);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--accent); border: 3px solid var(--bg);
+}
+
+/* ------------------------------- чипы ------------------------------- */
+.mode-row { margin-top: 18px; }
+.mode-caption {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.chip {
+  flex: 1 1 auto;
+  min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color .18s, color .18s, background .18s;
+}
+.chip small { font-size: 11px; font-weight: 400; opacity: .72; }
+.chip.is-active {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+  background: color-mix(in srgb, var(--accent) 9%, var(--card-2));
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.presets .chip { min-width: 0; }
+
+/* ----------------------------- показатели --------------------------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+.stat-grid-4 { margin-top: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.stat {
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.stat-key {
+  font-size: 10.5px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stat-val {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stat-grid-4 .stat-val { font-size: 14px; }
+
+/* Единицы измерения мельче и тусклее самого числа: так в узкую плитку
+   влезает и трёхзначное значение, и читается в первую очередь цифра. */
+.stat-val u {
+  font-size: 0.75em;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 2px;
+}
+.stat-grid-4 .stat { padding: 8px 9px; }
+.stat-val.is-warn { color: var(--warn); }
+.stat-val.is-bad { color: var(--bad); }
+
+/* ------------------------------ шкалы ------------------------------- */
+.gauge-row { display: flex; gap: 14px; align-items: center; }
+
+.gauge { position: relative; flex: none; width: 112px; height: 112px; }
+.gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.gauge-track {
+  fill: none;
+  stroke: var(--card-2);
+  stroke-width: 9;
+}
+.gauge-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 326.7;
+  stroke-dashoffset: 326.7;
+  transition: stroke-dashoffset .45s cubic-bezier(.4,0,.2,1), stroke .45s;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.gauge-val { font-size: 26px; font-weight: 600; line-height: 1; }
+.gauge-unit { font-size: 9.5px; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; }
+
+/* --------------------------- полосы-индикаторы ---------------------- */
+.bar-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+.bar-key { color: var(--muted); flex: none; min-width: 86px; }
+.bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cool);
+  border-radius: 999px;
+  transition: width .45s cubic-bezier(.4,0,.2,1), background .45s;
+}
+.bar-val { flex: none; min-width: 94px; text-align: right; color: var(--text); }
+
+/* ------------------------------- ядра ------------------------------- */
+.cores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13px, 1fr));
+  gap: 4px;
+  margin-top: 16px;
+  align-items: end;
+  height: 40px;
+}
+.core {
+  background: var(--card-2);
+  border-radius: 3px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.core i {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 0%;
+  background: var(--accent);
+  transition: height .4s cubic-bezier(.4,0,.2,1), background .4s;
+}
+
+/* ----------------------------- эквалайзер --------------------------- */
+.eq {
+  display: flex;
+  gap: 2px;
+  margin: 16px 0 4px;
+  justify-content: space-between;
+}
+.eq-band {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Вертикальный ползунок: кладём горизонтальный в коробку фиксированной
+   высоты и поворачиваем вокруг центра. Так он ведёт себя одинаково
+   во всех версиях браузера, в отличие от appearance: slider-vertical. */
+.eq-slot {
+  position: relative;
+  width: 100%;
+  height: 124px;
+  display: grid;
+  place-items: center;
+}
+
+/* Рельсу рисуем сами, а не стандартным треком: псевдоэлементы ползунка
+   в разных браузерах выглядят по-разному и легко теряются на тёмном фоне. */
+.eq-rail {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 22%, var(--card-2)) 0%,
+    var(--card-2) 50%,
+    color-mix(in srgb, var(--cool) 18%, var(--card-2)) 100%
+  );
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+/* Засечка нуля. */
+.eq-rail::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+  background: var(--dim);
+}
+input[type="range"].eq-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 124px;
+  height: 24px;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  background: transparent;
+  touch-action: none;
+}
+input[type="range"].eq-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+  border: none;
+}
+input[type="range"].eq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 17px; height: 17px; margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent-dim), 0 2px 6px rgba(0, 0, 0, .6);
+}
+input[type="range"].eq-slider::-moz-range-track {
+  height: 6px;
+  background: transparent;
+  border: none;
+}
+input[type="range"].eq-slider::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg);
+}
+
+.eq-freq { font-size: 9.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.eq-db {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-height: 13px;
+}
+.eq-db.is-set { color: var(--accent); }
+
+/* ---------------------------- переключатель ------------------------- */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+.switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 42px; height: 25px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  position: relative;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  background: var(--dim);
+  transition: transform .2s, background .2s;
+}
+.switch input:checked {
+  background: color-mix(in srgb, var(--accent) 22%, var(--card-2));
+  border-color: var(--accent-dim);
+}
+.switch input:checked::after { transform: translateX(17px); background: var(--accent); }
+
+/* ------------------------------- прочее ----------------------------- */
+.note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+
+.verdict {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  background: color-mix(in srgb, var(--accent) 8%, var(--card-2));
+  border: 1px solid var(--accent-dim);
+  color: color-mix(in srgb, var(--accent) 80%, var(--text));
+}
+.verdict.is-warn {
+  background: color-mix(in srgb, var(--warn) 9%, var(--card-2));
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+  color: var(--warn);
+}
+.verdict.is-bad {
+  background: color-mix(in srgb, var(--bad) 9%, var(--card-2));
+  border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+  color: var(--bad);
+}
+
+.ghost-btn {
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.ghost-btn:active { background: #1a2130; }
+.ghost-btn.wide { width: 100%; margin-top: 10px; padding: 12px; font-size: 14px; }
+
+/* ----------------------------- настройки ---------------------------- */
+.sheet { position: fixed; inset: 0; z-index: 50; }
+.sheet-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0, 0, 0, .62);
+  backdrop-filter: blur(3px);
+}
+.sheet-body {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  max-height: 86dvh;
+  overflow-y: auto;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-radius: 20px 20px 0 0;
+  padding: 18px 18px calc(26px + var(--safe-bottom));
+  animation: rise .22s cubic-bezier(.3,0,.2,1);
+}
+@keyframes rise { from { transform: translateY(16px); opacity: .4 } }
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.sheet-head h2 { margin: 0; font-size: 17px; font-weight: 650; }
+
+.diag {
+  margin-top: 18px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: pre-wrap;
+}
+
+/* ------------------------------- тост ------------------------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: calc(100% - 32px);
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 13px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .5);
+  animation: rise .2s ease-out;
+}
+
+/* ------------------------- широкий экран (ПК) ----------------------- */
+@media (min-width: 720px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .clock-card { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

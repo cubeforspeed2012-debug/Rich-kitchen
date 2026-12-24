@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#06080c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PhoneCast</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" id="link-dot"></span>
+    <span class="brand-name">PhoneCast</span>
+  </div>
+  <div class="topbar-meta">
+    <span id="link-text">не подключено</span>
+  </div>
+  <button class="icon-btn" id="btn-settings" aria-label="Настройки">⚙</button>
+</header>
+
+<main>
+
+  <!-- ============================ ЧАСЫ ============================ -->
+  <section class="card clock-card">
+    <div class="clock" id="clock">
+      <span id="clock-hm">--:--</span><span class="clock-sec" id="clock-sec">00</span>
+    </div>
+    <div class="clock-sub">
+      <span id="clock-date">—</span>
+      <span class="sep">·</span>
+      <span id="pc-uptime">ПК: —</span>
+    </div>
+  </section>
+
+  <!-- ============================ ЗВУК ============================ -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Звук с компьютера</h2>
+      <span class="pill" id="audio-pill">выключен</span>
+    </div>
+
+    <button class="big-btn" id="btn-listen">
+      <span class="big-btn-icon" id="listen-icon">▶</span>
+      <span class="big-btn-text">
+        <strong id="listen-title">Включить звук</strong>
+        <small id="listen-sub">нажми, чтобы телефон стал колонкой</small>
+      </span>
+    </button>
+
+    <div class="meter" aria-hidden="true">
+      <div class="meter-fill" id="meter"></div>
+    </div>
+
+    <div class="row">
+      <label class="slider-label" for="volume">Громкость <span id="volume-value" class="num">100%</span></label>
+      <input type="range" id="volume" min="0" max="150" value="100" step="1">
+    </div>
+
+    <div class="mode-row">
+      <span class="mode-caption">Режим задержки</span>
+      <div class="chips" id="latency-modes">
+        <button class="chip" data-target="40">Провод<small>40 мс</small></button>
+        <button class="chip is-active" data-target="120">Wi-Fi<small>120 мс</small></button>
+        <button class="chip" data-target="260">Слабый Wi-Fi<small>260 мс</small></button>
+      </div>
+    </div>
+
+    <div class="stat-grid stat-grid-4">
+      <div class="stat"><span class="stat-key">Буфер</span><span class="stat-val num" id="a-buffer">—</span></div>
+      <div class="stat"><span class="stat-key">Пинг</span><span class="stat-val num" id="a-ping">—</span></div>
+      <div class="stat"><span class="stat-key">Провалы</span><span class="stat-val num" id="a-under">0</span></div>
+      <div class="stat"><span class="stat-key">Поток</span><span class="stat-val num" id="a-rate">—</span></div>
+    </div>
+
+    <p class="note" id="audio-note">Источник: —</p>
+  </section>
+
+  <!-- ======================== ЭКВАЛАЙЗЕР ========================== -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Эквалайзер</h2>
+      <button class="ghost-btn" id="btn-eq-reset">Сбросить</button>
+    </div>
+
+    <div class="chips presets" id="presets"></div>
+    <p class="note" id="preset-hint">Ничего не трогаем — как на ПК</p>
+
+    <div class="eq" id="eq"></div>
+
+    <div class="row">
+      <label class="slider-label" for="width">Ширина стерео <span id="width-value" class="num">1.00×</span></label>
+      <input type="range" id="width" min="0" max="250" value="100" step="5">
+    </div>
+
+    <label class="switch">
+      <input type="checkbox" id="compressor">
+      <span>Выравнивать громкость (ночной режим)</span>
+    </label>
+  </section>
+
+  <!-- ============================ GPU ============================= -->
+  <section class="card" id="gpu-card">
+    <div class="card-head">
+      <h2>Видеокарта</h2>
+      <span class="pill" id="gpu-name">—</span>
+    </div>
+
+    <div class="gauge-row">
+      <div class="gauge" id="gauge-gpu">
+        <svg viewBox="0 0 120 120">
+          <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+          <circle class="gauge-arc" cx="60" cy="60" r="52" id="gpu-arc"></circle>
+        </svg>
+        <div class="gauge-center">
+          <span class="gauge-val num" id="gpu-load">—</span>
+          <span class="gauge-unit">% нагрузка</span>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-key">Температура</span><span class="stat-val num" id="gpu-temp">—</span></div>
+        <div class="stat"><span class="stat-key">Потребление</span><span class="stat-val num" id="gpu-power">—</span></div>
+        <div class="stat"><span class="stat-key">Частота</span><span class="stat-val num" id="gpu-clock">—</span></div>
+        <div class="stat"><span class="stat-key">Кулер</span><span class="stat-val num" id="gpu-fan">—</span></div>
+      </div>
+    </div>
+
+    <div class="bar-line">
+      <span class="bar-key">Видеопамять</span>
+      <div class="bar"><div class="bar-fill" id="gpu-mem-bar"></div></div>
+      <span class="bar-val num" id="gpu-mem">—</span>
+    </div>
+
+    <div class="verdict" id="gpu-verdict">—</div>
+  </section>
+
+  <!-- ============================ CPU ============================= -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Процессор</h2>
+      <span class="pill" id="cpu-name">—</span>
+    </div>
+
+    <div class="gauge-row">
+      <div class="gauge" id="gauge-cpu">
+        <svg viewBox="0 0 120 120">
+          <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+          <circle class="gauge-arc" cx="60" cy="60" r="52" id="cpu-arc"></circle>
+        </svg>
+        <div class="gauge-center">
+          <span class="gauge-val num" id="cpu-load">—</span>
+          <span class="gauge-unit">% нагрузка</span>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-key">Температура</span><span class="stat-val num" id="cpu-temp">—</span></div>
+        <div class="stat"><span class="stat-key">Частота</span><span class="stat-val num" id="cpu-clock">—</span></div>
+        <div class="stat"><span class="stat-key">Ядра</span><span class="stat-val num" id="cpu-cores">—</span></div>
+        <div class="stat"><span class="stat-key">Пик ядра</span><span class="stat-val num" id="cpu-peak">—</span></div>
+      </div>
+    </div>
+
+    <div class="cores" id="cores"></div>
+  </section>
+
+  <!-- ========================= СИСТЕМА ============================ -->
+  <section class="card">
+    <div class="card-head"><h2>Система</h2></div>
+
+    <div class="bar-line">
+      <span class="bar-key">Память</span>
+      <div class="bar"><div class="bar-fill" id="ram-bar"></div></div>
+      <span class="bar-val num" id="ram-val">—</span>
+    </div>
+
+    <div class="stat-grid stat-grid-4">
+      <div class="stat"><span class="stat-key">Сеть ↓</span><span class="stat-val num" id="net-down">—</span></div>
+      <div class="stat"><span class="stat-key">Сеть ↑</span><span class="stat-val num" id="net-up">—</span></div>
+      <div class="stat"><span class="stat-key">Чтение</span><span class="stat-val num" id="disk-read">—</span></div>
+      <div class="stat"><span class="stat-key">Запись</span><span class="stat-val num" id="disk-write">—</span></div>
+    </div>
+
+    <p class="note" id="machine-note">—</p>
+  </section>
+
+</main>
+
+<!-- ========================= НАСТРОЙКИ ============================ -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-body">
+    <div class="sheet-head">
+      <h2>Настройки</h2>
+      <button class="icon-btn" data-close aria-label="Закрыть">✕</button>
+    </div>
+
+    <label class="switch">
+      <input type="checkbox" id="opt-wakelock" checked>
+      <span>Не гасить экран, пока играет звук</span>
+    </label>
+
+    <label class="switch">
+      <input type="checkbox" id="opt-autoconnect" checked>
+      <span>Включать звук сразу при открытии</span>
+    </label>
+
+    <label class="switch">
+      <input type="checkbox" id="opt-seconds" checked>
+      <span>Показывать секунды в часах</span>
+    </label>
+
+    <div class="row">
+      <label class="slider-label" for="opt-target">
+        Свой размер буфера <span id="opt-target-value" class="num">120 мс</span>
+      </label>
+      <input type="range" id="opt-target" min="20" max="400" step="10" value="120">
+      <p class="note">Меньше — ниже задержка, но при слабом сигнале будут провалы.</p>
+    </div>
+
+    <div class="diag" id="diag">—</div>
+
+    <button class="ghost-btn wide" id="btn-reset-counters">Обнулить счётчики</button>
+    <button class="ghost-btn wide" id="btn-reconnect">Переподключиться</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
