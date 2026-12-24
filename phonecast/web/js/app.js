@@ -28,6 +28,7 @@ const state = {
   audioRetry: 0,
   statsRetry: 0,
   gestureArmed: false,
+  sameMachine: false,
   machine: null,
 };
 
@@ -370,14 +371,13 @@ function renderStats(data) {
     setClass('gpu-temp', 'is-warn', heatClass(gpu.tempC, 75, 84) === 'is-warn');
     setClass('gpu-temp', 'is-bad', heatClass(gpu.tempC, 75, 84) === 'is-bad');
 
+    // Лимит уводим в мелкий шрифт вместе с единицей: крупно читается
+    // текущее потребление, а «из скольки» остаётся рядом и влезает
+    // даже в узкую плитку на телефоне, повёрнутом боком.
     setValue(
       'gpu-power',
-      gpu.powerW === null || gpu.powerW === undefined
-        ? null
-        : gpu.powerLimitW
-          ? `${Math.round(gpu.powerW)}/${Math.round(gpu.powerLimitW)}`
-          : Math.round(gpu.powerW),
-      ' Вт'
+      gpu.powerW === null || gpu.powerW === undefined ? null : Math.round(gpu.powerW),
+      gpu.powerLimitW ? `/${Math.round(gpu.powerLimitW)} Вт` : ' Вт'
     );
 
     setValue('gpu-clock', gpu.clockMHz ? Math.round(gpu.clockMHz) : null, ' МГц');
@@ -504,6 +504,21 @@ async function startAudio({ silent = false } = {}) {
 
   try {
     const info = await fetch('/api/info', { cache: 'no-store' }).then((r) => r.json());
+
+    // Страница открыта в браузере на самом компьютере: включать звук
+    // здесь нельзя — он уйдёт в петлю и начнёт выть. Дашборд при этом
+    // работает как обычно, поэтому просто не даём включить звук.
+    if (info.server && info.server.sameMachine) {
+      state.sameMachine = true;
+      state.wantAudio = false;
+      paintAudioButton('same-machine');
+      setText(
+        'audio-note',
+        'Это тот же компьютер, с которого берётся звук. Если включить воспроизведение здесь, звук пойдёт по кругу и начнётся вой. Открой адрес на телефоне — там всё заработает.'
+      );
+      return;
+    }
+
     const format = info.audio && info.audio.format;
     if (!format) {
       const reason = (info.audio && info.audio.error) || 'сервер не отдаёт звук';
@@ -646,6 +661,14 @@ function paintAudioButton(mode) {
     setText('listen-sub', 'телефон играет то, что идёт на ПК');
     pill.textContent = 'играет';
     pill.className = 'pill is-on';
+  } else if (mode === 'same-machine') {
+    btn.classList.remove('is-live');
+    btn.disabled = true;
+    setText('listen-icon', '🖥');
+    setText('listen-title', 'Звук только на телефоне');
+    setText('listen-sub', 'здесь он ушёл бы по кругу — это дашборд');
+    pill.textContent = 'дашборд';
+    pill.className = 'pill';
   } else if (mode === 'needs-gesture') {
     btn.classList.remove('is-live');
     setText('listen-icon', '▶');

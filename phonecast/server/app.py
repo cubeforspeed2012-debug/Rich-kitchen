@@ -136,6 +136,24 @@ async def handle_root_file(request: web.Request) -> web.StreamResponse:
     return web.FileResponse(path, headers={"Content-Type": ROOT_FILES[name]})
 
 
+def looks_like_same_machine(request: web.Request) -> bool:
+    """Открыта ли страница в браузере на самом компьютере-источнике.
+
+    Если да, звук пойдёт по кругу: сервер захватывает то, что играет на
+    ПК, браузер это же играет обратно в ПК — и получается нарастающий вой.
+
+    Отличить такой браузер от телефона, подключённого кабелем, по адресу
+    нельзя: из-за `adb reverse` телефон тоже приходит с 127.0.0.1.
+    Поэтому дополнительно смотрим на User-Agent — у мобильного браузера
+    там всегда есть Android или Mobile.
+    """
+    remote = (request.remote or "").strip()
+    if remote not in {"127.0.0.1", "::1", "localhost"}:
+        return False
+    agent = request.headers.get("User-Agent", "")
+    return "Android" not in agent and "Mobile" not in agent
+
+
 async def handle_info(request: web.Request) -> web.Response:
     app = request.app
     capture: AudioCapture = app["capture"]
@@ -150,6 +168,7 @@ async def handle_info(request: web.Request) -> web.Response:
                 "port": cfg.port,
                 "chunkMs": cfg.chunk_ms,
                 "addresses": all_lan_ips(),
+                "sameMachine": looks_like_same_machine(request),
             },
             "machine": stats.machine,
             "audio": {

@@ -330,7 +330,13 @@ input[type="range"]::-moz-range-thumb {
   flex: 1;
   min-width: 0;
 }
-.stat-grid-4 { margin-top: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Четыре плитки в ряд — только пока ряд достаточно широк. В узкой
+   колонке (телефон боком, две колонки) они сами встают в два ряда,
+   вместо того чтобы обрезать значения многоточием. */
+.stat-grid-4 {
+  margin-top: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+}
 
 .stat {
   background: var(--card-2);
@@ -694,14 +700,78 @@ input[type="range"].eq-slider::-moz-range-thumb {
   animation: rise .2s ease-out;
 }
 
-/* ------------------------- широкий экран (ПК) ----------------------- */
-@media (min-width: 720px) {
+/* ===================== РАСКЛАДКА ПОД РАЗНЫЕ ЭКРАНЫ =====================
+   Одна и та же страница живёт на четырёх разных экранах: телефон стоймя,
+   телефон боком, планшет и монитор компьютера. Колонки набираются сами
+   по доступной ширине, поэтому отдельной вёрстки под каждый случай нет. */
+
+/* Карточки разной высоты: сетка оставляла бы под короткими (например,
+   под часами) пустые дыры, потому что ряд всегда равняется по самой
+   высокой. Колонки упаковывают их плотно, без дыр. */
+@media (min-width: 700px) {
   main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+    display: block;
+    column-count: 2;
+    column-gap: var(--gap);
+    max-width: 1340px;
   }
-  .clock-card { grid-column: 1 / -1; }
+  main > .card {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    margin-bottom: var(--gap);
+  }
+}
+
+/* Телефон боком: ширины много, высоты мало. Часы ужимаем по высоте
+   экрана, а не по ширине, иначе карточка с ними съедает весь вид. */
+@media (orientation: landscape) and (max-height: 560px) {
+  :root { --gap: 11px; }
+
+  .topbar { padding: calc(6px + var(--safe-top)) 14px 6px; }
+
+  .clock-card { padding: 14px 16px 12px; }
+  .clock { font-size: clamp(38px, 13vh, 60px); letter-spacing: -1px; }
+  .clock-sub { margin-top: 6px; font-size: 12px; }
+
+  .gauge { width: 96px; height: 96px; }
+  .gauge-val { font-size: 23px; }
+  .eq-slot { height: 96px; }
+  input[type="range"].eq-slider { width: 96px; }
+  .cores { height: 32px; }
+  .big-btn { padding: 12px 14px; }
+  .big-btn-icon { width: 38px; height: 38px; }
+}
+
+/* Совсем низкий экран (сложенный телефон боком, узкая оконная панель):
+   прячем декоративное и оставляем суть. */
+@media (orientation: landscape) and (max-height: 400px) {
+  .clock { font-size: clamp(32px, 15vh, 46px); }
+  .cores { display: none; }
+}
+
+/* Вырез камеры и скруглённые углы: в книжной ориентации это отступы
+   сверху и снизу, в альбомной — слева и справа. */
+@media (orientation: landscape) {
+  .topbar,
+  main {
+    padding-left: max(var(--gap), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gap), env(safe-area-inset-right, 0px));
+  }
+  .sheet-body {
+    padding-left: max(18px, env(safe-area-inset-left, 0px));
+    padding-right: max(18px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Монитор компьютера: та же страница открывается на ПК по адресу
+   localhost и работает как полноценный дашборд. */
+@media (min-width: 1100px) {
+  main { column-count: 3; }
+  .clock { font-size: clamp(64px, 6vw, 104px); }
+}
+
+@media (min-width: 1600px) {
+  main { column-count: 4; }
 }
 
 @media (prefers-reduced-motion: reduce) {
