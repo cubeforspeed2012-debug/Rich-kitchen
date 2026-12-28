@@ -133,8 +133,8 @@ button.chip:hover{transform:translateY(-3px)}
 .hero__view{display:flex;flex-direction:column;min-width:0;background:#fff;color:var(--ink)}
 .stage{position:relative;flex:1;min-height:420px;overflow:hidden;background:#8D847A}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
-.stage img.is-in{animation:fade .36s var(--ease)}
-@keyframes fade{from{opacity:0}}
+.stage img.is-in{animation:paint .9s var(--ease)}
+.stage[data-dir="left"] img.is-in{animation-name:paint-left}
 .tray{display:flex;align-items:center;gap:32px;padding:20px var(--pad) 20px 24px}
 .tray__chips{display:flex;gap:12px}
 .tray__name{min-width:0;flex:1}
@@ -355,5 +355,69 @@ button.chip:hover{transform:translateY(-3px)}
 .lb__mid>div{height:100%;min-height:0;display:flex}
 .lb__cap{text-align:center;padding:20px 24px 28px}
 @media(max-width:640px){.lb__mid{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}.lb__mid>div{grid-column:1/-1;grid-row:1}.lb__mid button:last-child{justify-self:end}}
+
+/* =========================================================
+   Движение. Каждое что-то объясняет: краска проходит по
+   фасадам, фото раскрывается при прокрутке, линия этапов
+   заполняется по порядку. При «уменьшить движение» всё стоит.
+   ========================================================= */
+@keyframes paint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes paint-left{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes edge{from{clip-path:inset(0 100% 0 -3px)}to{clip-path:inset(0 0 0 calc(100% - 3px))}}
+@keyframes edge-left{from{clip-path:inset(0 -3px 0 100%)}to{clip-path:inset(0 calc(100% - 3px) 0 0)}}
+.stage__edge{position:absolute;inset:0;z-index:2;pointer-events:none;background:#fff;clip-path:inset(0 0 0 100%);animation:edge .9s var(--ease)}
+.stage[data-dir="left"] .stage__edge{animation-name:edge-left}
+
+.cat__img img{transition:transform .7s var(--ease)}
+.cat a:hover .cat__img img{transform:scale(1.04)}
+.also__card{overflow:hidden}
+.also__card>img{transition:transform .7s var(--ease)}
+.also__body{position:relative;background:var(--mist)}
+.also__card:hover>img{transform:scale(1.03)}
+
+/* лента: тянется мышью */
+.rail{cursor:grab}
+.rail.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail img{-webkit-user-drag:none}
+.arrows{display:flex;align-items:center;gap:8px}
+.arrows button{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r);display:flex;align-items:center;justify-content:center;background:#fff;transition:background-color .16s var(--ease),opacity .16s var(--ease)}
+.arrows button:hover{background:#DFE8F6}
+.arrows button:disabled{opacity:.4;cursor:default;background:#fff}
+.arrows svg{width:20px;height:20px}
+.arrows .link{margin-right:16px}
+
+/* разрез матраса: слой приближается */
+.cut__zoom{position:relative;transition:transform .8s var(--ease)}
+.cut__pic button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;transition:opacity .2s var(--ease)}
+.cut__pic button i{position:static;margin:0;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.cut__pic button.on i{background:var(--blue);color:#fff}
+.cut__pic.is-zoom button:not(.on){opacity:0;pointer-events:none}
+.cut .steps li{cursor:pointer;transition:opacity .2s var(--ease)}
+.cut .steps li>span{transition:color .16s var(--ease)}
+.cut .steps.is-zoom li:not(.on){opacity:.55}
+
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .nav{view-transition-name:head}
+  html.vt-photo .nav,html.vt-photo .filters{view-transition-name:none}
+  .filters{view-transition-name:filters}
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:var(--ease)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+
+  /* первый экран собирается один раз */
+  .hero__text>*,.pagehead .wrap>*{animation:rise .7s var(--ease) backwards}
+  .hero__text>:nth-child(2),.pagehead .wrap>:nth-child(2){animation-delay:.08s}
+  .hero__text>:nth-child(3){animation-delay:.16s}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}}
+
+  /* прокрутка ведёт анимацию; где браузер не умеет, всё просто видно */
+  @supports (animation-timeline:view()){
+    .cat__img,.mat__pic,.goods img,.kinds img,.works .work img,.cut__pic{animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes open{from{clip-path:inset(14% 9% 0 9% round var(--r-l))}to{clip-path:inset(0 round var(--r-l))}}
+    .steps li,.spec li{position:relative}
+    .steps li::before,.spec li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--blue-logo);transform-origin:left;animation:draw linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+    @keyframes draw{from{transform:scaleX(0)}to{transform:none}}
+  }
+}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

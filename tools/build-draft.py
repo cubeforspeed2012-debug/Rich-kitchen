@@ -241,8 +241,8 @@ def index():
 </div></div></section>
 
 <section class="sec sec--mist" id="projects">
-<div class="wrap"><div class="top">{t("h2", "Сделано и стоит у людей дома", "Tayyor va odamlar uyida turibdi")}<a class="link" href="draft-portfolio.html">{t("span", "Все работы", "Barcha ishlar")}{ic("arrow")}</a></div></div>
-<div class="rail" tabindex="0" role="group" aria-label="Фотографии работ">{"".join(shot(s) for s in ("kitchen-glass-table", "kitchen-pendant-lights", "bedroom-wardrobe-white", "bedroom-bed-mattress", "dressing-table-shelves-a", "hallway-console-mirror"))}</div>
+<div class="wrap"><div class="top">{t("h2", "Сделано и стоит у людей дома", "Tayyor va odamlar uyida turibdi")}<div class="arrows"><a class="link" href="draft-portfolio.html">{t("span", "Все работы", "Barcha ishlar")}{ic("arrow")}</a><button type="button" data-rail="-1" aria-label="Назад">{ic("left")}</button><button type="button" data-rail="1" aria-label="Вперёд">{ic("right")}</button></div></div></div>
+<div class="rail" id="rail" tabindex="0" role="group" aria-label="Фотографии работ">{"".join(shot(s) for s in ("kitchen-glass-table", "kitchen-pendant-lights", "bedroom-wardrobe-white", "bedroom-bed-mattress", "dressing-table-shelves-a", "hallway-console-mirror"))}</div>
 </section>
 
 <section class="sec" id="about"><div class="wrap make">
@@ -373,7 +373,7 @@ def mattress():
 </section>
 
 <section class="sec"><div class="wrap cut">
-<div class="cut__pic">{img("mattress-ortho.jpg", "Ортопедический матрас в разрезе: чехол, комфортный слой, койра, пружины", 1320, 880)}{"".join(f'<i style="left:{x}%;top:{y}%" aria-hidden="true">{n}</i>' for n, (x, y) in enumerate(pins, 1))}</div>
+<div class="cut__pic" id="cut"><div class="cut__zoom">{img("mattress-ortho.jpg", "Ортопедический матрас в разрезе: чехол, комфортный слой, койра, пружины", 1320, 880)}{"".join(f'<button type="button" style="left:{x}%;top:{y}%" data-x="{x}" data-y="{y}" aria-pressed="false" aria-label="Приблизить слой {n}"><i>{n}</i></button>' for n, (x, y) in enumerate(pins, 1))}</div></div>
 <div>{t("h2", "Что внутри матраса", "Matras ichida nima bor")}{steps([
         (("Стёганый чехол", "Qavilgan gʻilof"), ("Дышит, снимается и стирается", "Havo oʻtkazadi, yechiladi va yuviladi")),
         (("Комфортный слой", "Qulaylik qatlami"), ("Пена или войлок, чтобы лежать было мягко", "Yotish yumshoq boʻlishi uchun penka yoki kigiz")),
