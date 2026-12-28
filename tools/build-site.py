@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Собирает черновые страницы нового дизайна.
+"""Собирает страницы сайта.
 
-draft.html, draft-portfolio.html, draft-matrasy.html, draft-reshetki.html
-Стили — css/draft.css, поведение — js/main.js (язык, меню, форма) и
-js/draft-extra.js (примерка цвета, расчёт матраса, галерея).
-Боевые страницы не трогаются. Счётчиков аналитики в черновике нет
-намеренно, чтобы просмотры черновика не попадали в статистику.
+index.html, portfolio.html, matrasy.html, reshetki.html, privacy.html
+Стили — css/site.css, поведение — js/main.js (язык, меню, форма) и
+js/site.js (примерка цвета, расчёт матраса, галерея).
+Правьте тексты здесь, а не в самих html: они перезаписываются.
 
-Запуск:  python3 tools/build-draft.py
+Запуск:  python3 tools/build-site.py
 """
 import hashlib
 from html import escape
@@ -58,51 +57,94 @@ def tones(*c):
 
 
 NAV = [
-    ("draft.html#catalog", "Мебель", "Mebel", "home"),
-    ("draft-matrasy.html", "Матрасы", "Matraslar", "mat"),
-    ("draft-reshetki.html", "Решётки и люки", "Panjara va lyuklar", "gr"),
-    ("draft-portfolio.html", "Портфолио", "Portfolio", "pf"),
+    ("index.html#catalog", "Мебель", "Mebel", "home"),
+    ("matrasy.html", "Матрасы", "Matraslar", "mat"),
+    ("reshetki.html", "Решётки и люки", "Panjara va lyuklar", "gr"),
+    ("portfolio.html", "Портфолио", "Portfolio", "pf"),
     ("#contact", "Контакты", "Aloqa", "ct"),
 ]
 
 
-def head(title, desc, preload):
+SITE = "https://rich-kitchen.uz/"
+SCHEMA = """<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FurnitureStore","name":"Rich Kitchen",
+"alternateName":["Ричкитчен","Рич Китчен","Rich Kitchen Tashkent"],
+"description":"Мебель на заказ в Ташкенте: кухни, гардеробные, гостиные, прихожие, матрасы любого размера, алюминиевые вентиляционные решётки и люки.",
+"logo":"https://rich-kitchen.uz/assets/logo/icon-512.png","image":"https://rich-kitchen.uz/assets/img/cover-kitchen-1200x628.jpg",
+"url":"https://rich-kitchen.uz/","telephone":"+998903198638","priceRange":"$$$","foundingDate":"2006",
+"address":{"@type":"PostalAddress","streetAddress":"МСГ Янгитарнов","addressLocality":"Ташкент","addressRegion":"Юнусабадский район","addressCountry":"UZ"},
+"areaServed":"Uzbekistan","openingHours":"Mo-Sa 10:00-19:00",
+"sameAs":["https://instagram.com/bobur.abdumajidov2023","https://yandex.ru/maps/org/rich_kitchen/243747041936"]}
+</script>
+"""
+ANALYTICS = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-3KYXX0PM4R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3KYXX0PM4R');</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(111894339,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+"""
+KEYWORDS = {
+    "": "Rich Kitchen, Ричкитчен, рич китчен, мебель на заказ Ташкент, кухни на заказ Ташкент, гардеробные Ташкент, матрасы на заказ Ташкент, вентиляционные решётки Ташкент, алюминиевые решётки, ревизионные люки, кухни Юнусабад",
+    "portfolio.html": "портфолио Rich Kitchen, наши работы, кухни Ташкент фото, гардеробные фото, проекты мебели на заказ, Ричкитчен портфолио",
+    "matrasy.html": "матрасы на заказ Ташкент, ортопедический матрас, анатомический матрас, беспружинный матрас, матрас любого размера, Rich Kitchen матрасы, Ричкитчен",
+    "reshetki.html": "вентиляционные решётки Ташкент, алюминиевые решётки, ревизионные люки, потолочные люки, щелевые решётки, Rich Kitchen",
+}
+
+
+def head(title, desc, preload, path="", og="cover-kitchen-1200x628.jpg"):
+    url = SITE + path
+    legal = path == "privacy.html"
     return f'''<!DOCTYPE html>
 <html lang="ru" data-lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+<title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="robots" content="noindex, nofollow">
+{'<meta name="robots" content="noindex, follow">' if legal else f'<meta name="keywords" content="{escape(KEYWORDS[path])}">'}
+<link rel="canonical" href="{url}">
+<meta name="build" content="dev">
+<meta name="yandex-verification" content="ffed4576ad894af2">
 <meta name="theme-color" content="#26498A">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}assets/img/{og}">
+<meta property="og:site_name" content="Rich Kitchen">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48 96x96 256x256">
+<link rel="icon" type="image/png" href="/assets/logo/favicon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/assets/logo/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Rich Kitchen">
 <link rel="preload" href="assets/fonts/madefor-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 {f'<link rel="preload" as="image" href="assets/img/{preload}">' if preload else ""}
-<link rel="stylesheet" href="css/draft.css?v={ver("css/draft.css")}">
-</head>
+<link rel="stylesheet" href="css/site.css?v={ver("css/site.css")}">
+{SCHEMA if not path else ""}{ANALYTICS}</head>
 <body>
-{t("div", "Черновик нового дизайна", "Yangi dizayn qoralamasi", 'class="draftbar"')}
+<noscript><img src="https://mc.yandex.ru/watch/111894339" style="position:absolute;left:-9999px" alt=""></noscript>
 '''
 
 
 def header(cur):
-    links = "".join(t("a", ru, uz, f'href="{h}"' + (' class="is-current" aria-current="page"' if k == cur and k != "home" else ""))
+    form = "index.html#contact" if cur == "legal" else "#contact"
+    links = "".join(t("a", ru, uz, f'href="{form if h == "#contact" else h}"' + (' class="is-current" aria-current="page"' if k == cur and k != "home" else ""))
                     for h, ru, uz, k in NAV)
     cta = ("Оставить заявку", "Ariza qoldirish")
     return f'''<header class="nav" id="nav"><div class="wrap">
-<a class="brand" href="draft.html" aria-label="Rich Kitchen, главная"><img src="assets/logo/richkitchen-blue.png" alt="Rich Kitchen" width="741" height="507"></a>
+<a class="brand" href="index.html" aria-label="Rich Kitchen, главная"><img src="assets/logo/richkitchen-blue.png" alt="Rich Kitchen" width="741" height="507"></a>
 <nav class="nav__links" aria-label="Разделы">{links}</nav>
 <div class="nav__side">
 <a class="nav__tel num" href="tel:{TEL}">{TEL_T}</a>
 <div class="lang" id="lang"><button type="button" data-set="ru" class="active" aria-label="Русский">RU</button><button type="button" data-set="uz" aria-label="Oʻzbekcha">UZ</button></div>
-{t("a", *cta, 'class="btn btn--s" href="#contact"')}
+{t("a", *cta, f'class="btn btn--s" href="{form}"')}
 <button type="button" class="burger" id="burger" aria-label="Меню">{ic("menu")}</button>
 </div></div></header>
 <div class="mobile" id="mobile">
 <div class="mobile__top"><img src="assets/logo/richkitchen-blue.png" alt="Rich Kitchen" width="741" height="507"><button type="button" class="mobile__close" id="mclose" aria-label="Закрыть">{ic("x")}</button></div>
 <nav>{links}</nav>
-<div class="mobile__foot">{t("a", *cta, 'class="btn" href="#contact"')}<a class="btn btn--line num" href="tel:{TEL}">{TEL_T}</a></div>
+<div class="mobile__foot">{t("a", *cta, f'class="btn" href="{form}"')}<a class="btn btn--line num" href="tel:{TEL}">{TEL_T}</a></div>
 </div>
 <main id="top">
 '''
@@ -141,18 +183,18 @@ def order(title, lead, form_title, options, type_label, msg_label, msg_ph, phone
 '''
 
 
-def footer(extra=""):
-    links = "".join(t("a", ru, uz, f'href="{h}"') for h, ru, uz, _ in NAV)
+def footer(extra="", form="#contact"):
+    links = "".join(t("a", ru, uz, f'href="{form if h == "#contact" else h}"') for h, ru, uz, _ in NAV)
     return f'''</main>
 <footer class="foot on-blue"><div class="wrap">
 <img src="assets/logo/richkitchen-cream.png" alt="Rich Kitchen" width="741" height="507" loading="lazy">
 <nav aria-label="Разделы внизу">{links}</nav>
 <div class="foot__legal"><span>© <span id="year">2026</span> Rich Kitchen</span>{t("a", "Политика конфиденциальности", "Maxfiylik siyosati", 'href="privacy.html"')}</div>
 </div></footer>
-<div class="callbar">{t("a", "Позвонить", "Qoʻngʻiroq", f'class="btn btn--line" href="tel:{TEL}"')}{t("a", "Оставить заявку", "Ariza qoldirish", 'class="btn" href="#contact"')}</div>
+<div class="callbar">{t("a", "Позвонить", "Qoʻngʻiroq", f'class="btn btn--line" href="tel:{TEL}"')}{t("a", "Оставить заявку", "Ariza qoldirish", f'class="btn" href="{form}"')}</div>
 <button type="button" class="toTop" id="toTop" aria-label="Наверх">{ic("up")}</button>
 {extra}<script src="js/main.js?v={ver("js/main.js")}"></script>
-<script src="js/draft-extra.js?v={ver("js/draft-extra.js")}"></script>
+<script src="js/site.js?v={ver("js/site.js")}"></script>
 </body>
 </html>
 '''
@@ -218,8 +260,8 @@ def cat(cls, src, w, h, name, desc, value):
 
 
 def index():
-    return (head("Черновик: Rich Kitchen, кухни и мебель на заказ в Ташкенте",
-                 "Кухни, гардеробные и корпусная мебель по вашим размерам. Своё производство в Ташкенте.", "v2/kitchen-teseya.webp")
+    return (head("Rich Kitchen — мебель на заказ в Ташкенте: кухни, гардеробные, матрасы, вентиляционные решётки и люки",
+                 "Rich Kitchen (Ричкитчен) — мебель на заказ в Ташкенте: кухни, гардеробные, гостиные, прихожие, матрасы любого размера и алюминиевые вентиляционные решётки и люки. 20 лет на рынке, 1000+ проектов, гарантия 5 лет.", "v2/kitchen-teseya.webp")
             + header("home") + f'''<section class="hero">
 <div class="hero__text on-blue">
 {t("h1", "Кухни и&nbsp;мебель по&nbsp;размерам вашего дома", "Uyingiz oʻlchamiga mos oshxona va&nbsp;mebel")}
@@ -241,7 +283,7 @@ def index():
 </div></div></section>
 
 <section class="sec sec--mist" id="projects">
-<div class="wrap"><div class="top">{t("h2", "Сделано и стоит у людей дома", "Tayyor va odamlar uyida turibdi")}<div class="arrows"><a class="link" href="draft-portfolio.html">{t("span", "Все работы", "Barcha ishlar")}{ic("arrow")}</a><button type="button" data-rail="-1" aria-label="Назад">{ic("left")}</button><button type="button" data-rail="1" aria-label="Вперёд">{ic("right")}</button></div></div></div>
+<div class="wrap"><div class="top">{t("h2", "Сделано и стоит у людей дома", "Tayyor va odamlar uyida turibdi")}<div class="arrows"><a class="link" href="portfolio.html">{t("span", "Все работы", "Barcha ishlar")}{ic("arrow")}</a><button type="button" data-rail="-1" aria-label="Назад">{ic("left")}</button><button type="button" data-rail="1" aria-label="Вперёд">{ic("right")}</button></div></div></div>
 <div class="rail" id="rail" tabindex="0" role="group" aria-label="Фотографии работ">{"".join(shot(s) for s in ("kitchen-glass-table", "kitchen-pendant-lights", "bedroom-wardrobe-white", "bedroom-bed-mattress", "dressing-table-shelves-a", "hallway-console-mirror"))}</div>
 </section>
 
@@ -285,10 +327,10 @@ def index():
 <section class="sec" id="mattresses" style="padding-bottom:var(--sec)"><div class="wrap">
 <div class="top">{t("h2", "Ещё делаем матрасы и решётки", "Matras va panjaralar ham qilamiz")}</div>
 <div class="also">
-<a class="also__card" style="background:var(--mist)" href="draft-matrasy.html">{img("mattress-ortho.jpg", "Матрас в разрезе: чехол, койра, пружины", 1320, 880)}<div class="also__body">{t("h3", "Матрасы любого размера", "Istalgan oʻlchamdagi matraslar")}{t("p", "Готовы примерно за 3 дня. Цена за м²:", "Taxminan 3 kunda tayyor. Narxi m² uchun:")}
+<a class="also__card" style="background:var(--mist)" href="matrasy.html">{img("mattress-ortho.jpg", "Матрас в разрезе: чехол, койра, пружины", 1320, 880)}<div class="also__body">{t("h3", "Матрасы любого размера", "Istalgan oʻlchamdagi matraslar")}{t("p", "Готовы примерно за 3 дня. Цена за м²:", "Taxminan 3 kunda tayyor. Narxi m² uchun:")}
 <ul class="prices"><li>{t("span", "Ортопедический", "Ortopedik")}{t("span", "от 580 000 сум", "580 000 soʻmdan")}</li><li>{t("span", "Анатомический", "Anatomik")}{t("span", "от 700 000 сум", "700 000 soʻmdan")}</li><li>{t("span", "Без пружин", "Prujinasiz")}{t("span", "от 1 050 000 сум", "1 050 000 soʻmdan")}</li></ul>
 <span class="link">{t("span", "Рассчитать матрас", "Matrasni hisoblash")}{ic("arrow")}</span></div></a>
-<a class="also__card" style="background:var(--mist)" href="draft-reshetki.html">{img("v2/grille-blue.webp", "Вентиляционная решётка в синем цвете", 1000, 750)}<div class="also__body">{t("h3", "Решётки и люки", "Panjara va lyuklar")}{t("p", "Вентиляционные решётки и люки из алюминия. По размеру проёма, в любом цвете", "Alyuminiydan ventilyatsiya panjaralari va lyuklar. Teshik oʻlchamiga mos, istalgan rangda")}
+<a class="also__card" style="background:var(--mist)" href="reshetki.html">{img("v2/grille-blue.webp", "Вентиляционная решётка в синем цвете", 1000, 750)}<div class="also__body">{t("h3", "Решётки и люки", "Panjara va lyuklar")}{t("p", "Вентиляционные решётки и люки из алюминия. По размеру проёма, в любом цвете", "Alyuminiydan ventilyatsiya panjaralari va lyuklar. Teshik oʻlchamiga mos, istalgan rangda")}
 <span class="link">{t("span", "Примерить цвет", "Rangni sinab koʻrish")}{ic("arrow")}</span></div></a>
 </div></div></section>
 ''' + order(("Расскажите, что нужно сделать", "Nima qilish kerakligini ayting"),
@@ -312,7 +354,7 @@ def portfolio():
 <div class="lb__mid"><button type="button" id="lbprev" aria-label="Предыдущее фото">{ic("left")}</button><div><img id="lbimg" alt=""></div><button type="button" id="lbnext" aria-label="Следующее фото">{ic("right")}</button></div>
 <p class="lb__cap" id="lbcap"></p></div>
 '''
-    return (head("Черновик: работы Rich Kitchen", "Фотографии кухонь, шкафов и мебели, которые сделали в Rich Kitchen.", "")
+    return (head("Портфолио · наши работы — Rich Kitchen, Ташкент", "Портфолио Rich Kitchen: реальные проекты кухонь, гардеробных, гостиных, прихожих и матрасов в Ташкенте. 20 лет опыта, 1000+ сданных проектов.", "", "portfolio.html", "projects/living-tv-marble.jpg")
             + header("pf") + f'''<section class="pagehead"><div class="wrap">{t("h1", "Работы, которые уже стоят у&nbsp;заказчиков", "Buyurtmachilarda turgan ishlarimiz")}{t("p", "Каждое фото сделано на сданном объекте, в квартире или доме заказчика. Рядом образцы его цветов.", "Har bir surat topshirilgan obyektda, buyurtmachining kvartirasi yoki uyida olingan. Yonida ranglari namunasi.", 'class="lead"')}</div></section>
 <div class="filters" id="pfilters"><div class="wrap" role="group" aria-label="Тип мебели">{btn}</div></div>
 <div class="wrap"><div class="works" id="works">{items}</div></div>
@@ -352,7 +394,7 @@ def mattress():
     ]
     whyh = "".join(f'<li>{t("h3", *h)}{t("p", *p)}</li>' for h, p in why)
     pins = [(52, 25), (68.5, 34.6), (50, 39.5), (50.5, 57)]
-    return (head("Черновик: матрасы на заказ, Rich Kitchen", "Матрасы любого размера: ортопедические, анатомические, без пружин. Расчёт цены по размеру.", "mattress-anatomic.jpg")
+    return (head("Матрасы на заказ в Ташкенте — Rich Kitchen | ортопедические, анатомические, без пружины", "Матрасы на заказ любого размера от Rich Kitchen (Ричкитчен) в Ташкенте: ортопедические, анатомические и беспружинные. Собственное производство, изготовление около 3 дней, бесплатный замер.", "mattress-anatomic.jpg", "matrasy.html", "mattress-ortho.jpg")
             + header("mat") + f'''<section class="hero">
 <div class="hero__text on-blue">
 {t("h1", "Матрасы любого размера", "Istalgan oʻlchamdagi matraslar")}
@@ -412,7 +454,7 @@ GOODS = [
 def grilles():
     goods = "".join(f'<a href="#contact" data-type="{i}">{img(f"grille-{s}.jpg", ru, 1000, 750)}{t("h3", ru, uz)}{t("p", a, b)}</a>'
                     for i, (s, ru, uz, a, b) in enumerate(GOODS))
-    return (head("Черновик: вентиляционные решётки и люки, Rich Kitchen", "Алюминиевые решётки и люки по размеру проёма, в любом цвете. Ташкент.", "v2/grille-blue.webp")
+    return (head("Вентиляционные решётки и люки на заказ — Rich Kitchen, Ташкент", "Алюминиевые вентиляционные решётки и люки от Rich Kitchen: однорядные, двухрядные, наружные, потолочные, щелевые. Любой размер и цвет.", "v2/grille-blue.webp", "reshetki.html", "grille-single.jpg")
             + header("gr") + f'''<section class="hero">
 <div class="hero__text on-blue">
 {t("h1", "Решётки и&nbsp;люки в&nbsp;цвет вашей стены", "Devoringiz rangidagi panjara va&nbsp;lyuklar")}
@@ -444,7 +486,13 @@ def grilles():
             ((TEL, TEL_T), ("+998983009309", "+998 98 300-93-09"), ("+998935546604", "+998 93 554-66-04"))) + footer())
 
 
+def privacy():
+    text = (Path(__file__).parent / "content/privacy.html").read_text(encoding="utf-8")
+    return (head("Политика конфиденциальности — Rich Kitchen", "Политика конфиденциальности и обработки персональных данных сайта rich-kitchen.uz.", "", "privacy.html")
+            + header("legal") + f'<article class="wrap legal sec">{text}</article>' + footer("", "index.html#contact"))
+
+
 if __name__ == "__main__":
-    for name, fn in (("draft.html", index), ("draft-portfolio.html", portfolio), ("draft-matrasy.html", mattress), ("draft-reshetki.html", grilles)):
+    for name, fn in (("index.html", index), ("portfolio.html", portfolio), ("matrasy.html", mattress), ("reshetki.html", grilles), ("privacy.html", privacy)):
         (ROOT / name).write_text(fn(), encoding="utf-8")
         print(name)

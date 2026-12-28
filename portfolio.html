@@ -1,535 +1,96 @@
 <!DOCTYPE html>
 <html lang="ru" data-lang="ru">
 <head>
-<script>document.documentElement.className += " js";</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Портфолио · наши работы — Rich Kitchen, Ташкент</title>
 <meta name="description" content="Портфолио Rich Kitchen: реальные проекты кухонь, гардеробных, гостиных, прихожих и матрасов в Ташкенте. 20 лет опыта, 1000+ сданных проектов.">
 <meta name="keywords" content="портфолио Rich Kitchen, наши работы, кухни Ташкент фото, гардеробные фото, проекты мебели на заказ, Ричкитчен портфолио">
 <link rel="canonical" href="https://rich-kitchen.uz/portfolio.html">
-<meta property="og:title" content="Портфолио Rich Kitchen — реальные проекты в Ташкенте">
-<meta property="og:description" content="Кухни, гардеробные, гостиные, прихожие и матрасы на заказ. Реальные фотографии сданных работ.">
+<meta name="build" content="dev">
+<meta name="yandex-verification" content="ffed4576ad894af2">
+<meta name="theme-color" content="#26498A">
+<meta property="og:title" content="Портфолио · наши работы — Rich Kitchen, Ташкент">
+<meta property="og:description" content="Портфолио Rich Kitchen: реальные проекты кухонь, гардеробных, гостиных, прихожих и матрасов в Ташкенте. 20 лет опыта, 1000+ сданных проектов.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rich-kitchen.uz/portfolio.html">
-<meta property="og:image" content="https://rich-kitchen.uz/assets/img/hero.jpg">
+<meta property="og:image" content="https://rich-kitchen.uz/assets/img/projects/living-tv-marble.jpg">
+<meta property="og:site_name" content="Rich Kitchen">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48 96x96 256x256">
 <link rel="icon" type="image/png" href="/assets/logo/favicon-96.png" sizes="96x96">
 <link rel="icon" type="image/png" href="/assets/logo/icon-192.png" sizes="192x192">
-<link rel="icon" type="image/png" href="/assets/logo/icon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
-<meta name="build" content="dev">
-<meta name="yandex-verification" content="ffed4576ad894af2" />
-<meta name="theme-color" content="#0E2447">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css?v=22">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Rich Kitchen">
+<link rel="preload" href="assets/fonts/madefor-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-<style>
-/* ==========================================================
-   Portfolio — отдельная страница
-   Строение и токены унаследованы от css/main.css.
-   Здесь только специфика галереи: hero, счётчик, bento, фильтры.
-   ========================================================== */
-
-/* ---------- Hero ---------- */
-.phero{
-  position:relative;overflow:hidden;
-  padding-top:clamp(48px,7vw,84px);
-  padding-bottom:clamp(48px,7vw,88px);
-  background:
-    radial-gradient(1200px 500px at 92% 0%,rgba(63,107,175,.18),transparent 60%),
-    radial-gradient(900px 500px at -10% 100%,rgba(46,82,146,.16),transparent 60%),
-    var(--paper);
-  border-bottom:1px solid var(--line);
-}
-.phero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:end}
-.phero h1{
-  font-size:clamp(2.8rem,6vw,5.2rem);
-  letter-spacing:-.02em;font-weight:500;margin-top:22px;color:var(--espresso);
-}
-.phero h1 em{font-style:italic;color:var(--brass);white-space:nowrap}
-.phero__sub{
-  margin-top:22px;max-width:52ch;
-  font-size:clamp(1.02rem,1.4vw,1.18rem);color:var(--muted);
-}
-.phero__stats{
-  display:flex;gap:clamp(20px,3vw,48px);flex-wrap:wrap;
-  margin-top:34px;padding-top:24px;border-top:1px solid var(--line);
-}
-.phero__stats>div{min-width:120px}
-.phero__stats .n{font-family:var(--serif);font-size:clamp(2rem,3vw,2.8rem);line-height:1;color:var(--espresso)}
-.phero__stats .l{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
-
-/* Коллаж в правой колонке hero */
-.pcollage{position:relative;aspect-ratio:1/1;max-width:520px;justify-self:end;width:100%}
-.pcollage figure{position:absolute;margin:0;border-radius:var(--radius-lg);overflow:hidden;
-  box-shadow:var(--shadow-lg);background:var(--sand)}
-.pcollage figure img{width:100%;height:100%;object-fit:cover;display:block}
-.pcollage .pc-1{left:0;top:6%;width:60%;height:62%;transform:rotate(-2deg)}
-.pcollage .pc-2{right:0;top:0;width:44%;height:44%;transform:rotate(2deg)}
-.pcollage .pc-3{right:4%;bottom:0;width:52%;height:44%;transform:rotate(-1deg)}
-.pcollage::before{content:"";position:absolute;right:-24px;top:-24px;width:120px;height:120px;
-  border:1px solid var(--brass);border-radius:50%;opacity:.35}
-
-/* ---------- Filters ---------- */
-.pfilters{
-  position:sticky;top:82px;z-index:40;background:rgba(238,244,251,.9);
-  backdrop-filter:saturate(1.2) blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.pfilters .wrap{
-  display:flex;align-items:center;gap:10px;overflow-x:auto;
-  padding-block:14px;scrollbar-width:none;
-}
-.pfilters .wrap::-webkit-scrollbar{display:none}
-.pfilter{
-  flex:none;white-space:nowrap;padding:9px 18px;border-radius:999px;
-  font-size:13px;font-weight:600;letter-spacing:.04em;
-  background:var(--ivory);border:1px solid var(--line);color:var(--ink);
-  transition:.35s var(--ease);
-}
-.pfilter:hover{border-color:var(--brass);color:var(--brass)}
-.pfilter.is-active{background:var(--espresso);color:var(--ivory);border-color:var(--espresso)}
-.pfilter__count{opacity:.6;margin-left:6px;font-weight:500}
-
-/* ---------- Bento gallery ---------- */
-.gallery{padding-block:clamp(48px,6vw,80px)}
-.bento{
-  display:grid;grid-template-columns:repeat(12,1fr);
-  grid-auto-flow:dense;grid-auto-rows:180px;
-  gap:clamp(12px,1.4vw,20px);
-}
-.pitem{
-  position:relative;grid-column:span 4;grid-row:span 2;
-  border-radius:var(--radius-lg);overflow:hidden;
-  background:var(--sand);box-shadow:var(--shadow-sm);
-  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
-  isolation:isolate;cursor:zoom-in;
-}
-.pitem:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.pitem img{width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform 1.2s var(--ease)}
-.pitem:hover img{transform:scale(1.05)}
-/* градиентный низ для читаемой подписи */
-.pitem::after{
-  content:"";position:absolute;inset:auto 0 0 0;height:55%;pointer-events:none;
-  background:linear-gradient(180deg,transparent,rgba(14,36,71,.72));
-  opacity:0;transition:opacity .45s var(--ease);
-}
-.pitem:hover::after{opacity:1}
-.pitem__caption{
-  position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
-  color:#fff;transform:translateY(6px);opacity:0;transition:.45s var(--ease);
-}
-.pitem:hover .pitem__caption{opacity:1;transform:none}
-.pitem__caption b{display:block;font-family:var(--serif);font-size:1.25rem;line-height:1.15}
-.pitem__caption span{display:block;margin-top:4px;font-size:12px;letter-spacing:.14em;
-  text-transform:uppercase;color:rgba(255,255,255,.75)}
-.pitem__tag{
-  position:absolute;left:14px;top:14px;z-index:2;
-  font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
-  background:rgba(255,255,255,.92);color:var(--espresso);
-  padding:6px 12px;border-radius:100px;box-shadow:var(--shadow-sm);
-}
-
-/* размеры плиток — bento */
-.pitem--wide{grid-column:span 8}
-.pitem--tall{grid-row:span 3}
-.pitem--sq{grid-column:span 4;grid-row:span 2}
-.pitem--big{grid-column:span 8;grid-row:span 3}
-
-/* Скрытые фильтром */
-.pitem.is-hidden{display:none}
-
-/* Плейсхолдер для будущих фото — синий скетч, чтобы страница не выглядела пустой */
-.pitem--empty{
-  background:
-    linear-gradient(135deg,#EEF4FB 0,#D7E1EF 100%);
-  display:grid;place-items:center;text-align:center;color:var(--brass-d);
-  border:1px dashed rgba(63,107,175,.35);cursor:default;
-}
-.pitem--empty:hover{transform:none;box-shadow:var(--shadow-sm)}
-.pitem--empty .ph-plus{
-  width:52px;height:52px;border-radius:50%;
-  background:var(--ivory);border:1px solid var(--line);
-  display:grid;place-items:center;margin:0 auto 12px;font-size:22px;color:var(--brass);
-}
-.pitem--empty .ph-t{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
-.pitem--empty .ph-sub{font-size:12px;color:var(--muted);margin-top:6px}
-
-@media(max-width:1080px){
-  .bento{grid-template-columns:repeat(8,1fr);grid-auto-rows:170px}
-  .pitem--wide,.pitem--big{grid-column:span 8}
-  .pitem,.pitem--sq{grid-column:span 4}
-}
-@media(max-width:640px){
-  .phero__grid{grid-template-columns:1fr;gap:32px}
-  .pcollage{max-width:none;justify-self:stretch;aspect-ratio:4/3}
-  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px;gap:10px}
-  .pitem,.pitem--wide,.pitem--big,.pitem--tall,.pitem--sq{grid-column:span 2;grid-row:span 2}
-  .pfilters{top:74px}
-}
-
-/* ---------- Lightbox (просмотр по клику) ---------- */
-.lb{
-  position:fixed;inset:0;z-index:200;background:rgba(14,36,71,.94);
-  display:none;place-items:center;padding:24px;
-}
-.lb.is-open{display:grid}
-.lb__img{max-width:min(1200px,96vw);max-height:88vh;border-radius:var(--radius);
-  box-shadow:0 40px 100px rgba(0,0,0,.5)}
-.lb__cap{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff;font-size:14px;
-  letter-spacing:.06em;padding:0 24px}
-.lb__x,.lb__prev,.lb__next{
-  position:absolute;background:rgba(255,255,255,.12);color:#fff;
-  border:1px solid rgba(255,255,255,.28);border-radius:50%;
-  width:48px;height:48px;display:grid;place-items:center;font-size:22px;cursor:pointer;
-  transition:.3s var(--ease);
-}
-.lb__x{top:20px;right:20px}
-.lb__prev{left:20px;top:50%;transform:translateY(-50%)}
-.lb__next{right:20px;top:50%;transform:translateY(-50%)}
-.lb__x:hover,.lb__prev:hover,.lb__next:hover{background:rgba(255,255,255,.22)}
-
-/* ---------- CTA полоса ---------- */
-.pcta{
-  background:linear-gradient(120deg,var(--espresso) 0%,var(--brass-d) 100%);
-  color:#fff;padding-block:clamp(56px,7vw,88px);text-align:center;
-}
-.pcta h2{font-size:clamp(2rem,4vw,3rem);max-width:22ch;margin:0 auto 18px;color:#fff}
-.pcta h2 em{font-style:italic;color:var(--oak-soft)}
-.pcta p{color:rgba(255,255,255,.75);max-width:46ch;margin:0 auto 28px}
-.pcta .btn{background:#fff;color:var(--espresso)}
-.pcta .btn:hover{background:var(--paper)}
-.pcta__actions{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.pcta .btn--outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
-.pcta .btn--outline:hover{background:rgba(255,255,255,.1);color:#fff}
-.pcta .btn--outline svg{stroke:#fff !important}
-</style>
-
-<!-- ============ Google Analytics 4 ============ -->
+<link rel="stylesheet" href="css/site.css?v=16af5ce7">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3KYXX0PM4R"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3KYXX0PM4R');
-</script>
-
-<!-- ============ Yandex.Metrica (111894339) ============ -->
-<script type="text/javascript">
-   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-   ym(111894339, "init", {
-        clickmap:true,
-        trackLinks:true,
-        accurateTrackBounce:true,
-        webvisor:true
-   });
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/111894339" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrica counter -->
-
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3KYXX0PM4R');</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(111894339,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 </head>
-
 <body>
-
-<!-- TOP BAR -->
-<div class="topbar">
-  <div class="wrap">
-    <div class="topbar__left">
-      <span><span class="dot"></span><span data-ru="Портфолио · реальные работы" data-uz="Portfolio · haqiqiy ishlar">Портфолио · реальные работы</span></span>
-      <span class="hide-sm" data-ru="Пн–Сб · 10:00–19:00" data-uz="Du–Sha · 10:00–19:00">Пн–Сб · 10:00–19:00</span>
-    </div>
-    <div class="topbar__right">
-      <a href="tel:+998903198638">+998 (90) 319-86-38</a>
-      <a class="hide-sm" href="https://instagram.com/bobur.abdumajidov2023" target="_blank" rel="noopener">Instagram</a>
-    </div>
-  </div>
-</div>
-
-<!-- NAV -->
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Rich Kitchen"><img src="assets/logo/richkitchen-blue.png" alt="Rich Kitchen"></a>
-    <nav class="nav__links">
-      <a href="index.html#catalog" data-ru="Каталог" data-uz="Katalog">Каталог</a>
-      <a href="matrasy.html" data-ru="Матрасы" data-uz="Matraslar">Матрасы</a>
-      <a href="reshetki.html" data-ru="Решётки" data-uz="Panjaralar">Решётки</a>
-      <a href="portfolio.html" class="is-current" data-ru="Портфолио" data-uz="Portfolio">Портфолио</a>
-      <a href="index.html#contact" data-ru="Контакты" data-uz="Aloqa">Контакты</a>
-    </nav>
-    <div class="nav__actions">
-      <div class="lang" id="lang"><button data-set="ru" class="active">RU</button><span>/</span><button data-set="uz">UZ</button></div>
-      <a href="index.html#contact" class="btn nav__cta" data-ru="Заказать" data-uz="Buyurtma">Заказать</a>
-      <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
-    </div>
-  </div>
-</header>
-
-<!-- mobile menu -->
+<noscript><img src="https://mc.yandex.ru/watch/111894339" style="position:absolute;left:-9999px" alt=""></noscript>
+<header class="nav" id="nav"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Rich Kitchen, главная"><img src="assets/logo/richkitchen-blue.png" alt="Rich Kitchen" width="741" height="507"></a>
+<nav class="nav__links" aria-label="Разделы"><a href="index.html#catalog" data-ru="Мебель" data-uz="Mebel">Мебель</a><a href="matrasy.html" data-ru="Матрасы" data-uz="Matraslar">Матрасы</a><a href="reshetki.html" data-ru="Решётки и люки" data-uz="Panjara va lyuklar">Решётки и люки</a><a href="portfolio.html" class="is-current" aria-current="page" data-ru="Портфолио" data-uz="Portfolio">Портфолио</a><a href="#contact" data-ru="Контакты" data-uz="Aloqa">Контакты</a></nav>
+<div class="nav__side">
+<a class="nav__tel num" href="tel:+998903198638">+998 90 319-86-38</a>
+<div class="lang" id="lang"><button type="button" data-set="ru" class="active" aria-label="Русский">RU</button><button type="button" data-set="uz" aria-label="Oʻzbekcha">UZ</button></div>
+<a class="btn btn--s" href="#contact" data-ru="Оставить заявку" data-uz="Ariza qoldirish">Оставить заявку</a>
+<button type="button" class="burger" id="burger" aria-label="Меню"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
 <div class="mobile" id="mobile">
-  <div class="mobile__top">
-    <img src="assets/logo/richkitchen-blue.png" alt="Rich Kitchen" style="height:42px">
-    <button class="mobile__close" id="mclose" aria-label="Close">×</button>
-  </div>
-  <nav>
-    <a href="index.html" data-ru="Главная" data-uz="Bosh sahifa">Главная</a>
-    <a href="matrasy.html" data-ru="Матрасы" data-uz="Matraslar">Матрасы</a>
-    <a href="reshetki.html" data-ru="Решётки" data-uz="Panjaralar">Решётки</a>
-    <a href="portfolio.html" data-ru="Портфолио" data-uz="Portfolio">Портфолио</a>
-    <a href="index.html#contact" data-ru="Контакты" data-uz="Aloqa">Контакты</a>
-  </nav>
-  <div class="mobile__foot">
-    <a href="tel:+998903198638" class="btn btn--block">+998 (90) 319-86-38</a>
-    <a href="index.html#contact" class="btn btn--ghost btn--block" data-ru="Заказать" data-uz="Buyurtma">Заказать</a>
-  </div>
+<div class="mobile__top"><img src="assets/logo/richkitchen-blue.png" alt="Rich Kitchen" width="741" height="507"><button type="button" class="mobile__close" id="mclose" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<nav><a href="index.html#catalog" data-ru="Мебель" data-uz="Mebel">Мебель</a><a href="matrasy.html" data-ru="Матрасы" data-uz="Matraslar">Матрасы</a><a href="reshetki.html" data-ru="Решётки и люки" data-uz="Panjara va lyuklar">Решётки и люки</a><a href="portfolio.html" class="is-current" aria-current="page" data-ru="Портфолио" data-uz="Portfolio">Портфолио</a><a href="#contact" data-ru="Контакты" data-uz="Aloqa">Контакты</a></nav>
+<div class="mobile__foot"><a class="btn" href="#contact" data-ru="Оставить заявку" data-uz="Ariza qoldirish">Оставить заявку</a><a class="btn btn--line num" href="tel:+998903198638">+998 90 319-86-38</a></div>
 </div>
-
-<!-- MOBILE SECTION SWITCH -->
-<nav class="mswitch" aria-label="Разделы">
-  <a href="index.html" data-ru="Мебель" data-uz="Mebel">Мебель</a>
-  <a href="matrasy.html" data-ru="Матрасы" data-uz="Matraslar">Матрасы</a>
-  <a href="reshetki.html" data-ru="Решётки и люки" data-uz="Panjara va lyuklar">Решётки и люки</a>
-  <a href="portfolio.html" class="is-active" data-ru="Портфолио" data-uz="Portfolio">Портфолио</a>
-</nav>
-
 <main id="top">
-
-<!-- ============ HERO ============ -->
-<section class="phero">
-  <div class="wrap phero__grid">
-    <div>
-      <span class="eyebrow reveal" data-ru="Наши работы · Ташкент" data-uz="Bizning ishlarimiz · Toshkent">Наши работы · Ташкент</span>
-      <h1 class="reveal" data-d="1"
-          data-ru='Портфолио, которое <em>говорит за нас.</em>'
-          data-uz='Bizni <em>oʻzi taʼriflaydigan</em> portfolio.'>Портфолио, которое <em>говорит за нас.</em></h1>
-      <p class="phero__sub reveal" data-d="2"
-         data-ru="Реальные проекты Rich Kitchen — кухни, гардеробные, гостиные, прихожие, матрасы и вентиляционные решётки. Каждое фото — сданный объект в квартире или доме заказчика."
-         data-uz="Rich Kitchen’ning haqiqiy loyihalari — oshxonalar, garderoblar, mehmonxonalar, yoʻlaklar, matraslar va ventilyatsiya panjaralari. Har bir rasm — buyurtmachining kvartira yoki uyidagi topshirilgan obyekt.">
-        Реальные проекты Rich Kitchen — кухни, гардеробные, гостиные, прихожие, матрасы и вентиляционные решётки. Каждое фото — сданный объект в квартире или доме заказчика.
-      </p>
-      <div class="phero__stats reveal" data-d="3">
-        <div><div class="n">20</div><div class="l" data-ru="лет опыта" data-uz="yil tajriba">лет опыта</div></div>
-        <div><div class="n">1000+</div><div class="l" data-ru="сданных объектов" data-uz="topshirilgan obyektlar">сданных объектов</div></div>
-        <div><div class="n">10+</div><div class="l" data-ru="проектов в галерее" data-uz="galereyada loyihalar">проектов в галерее</div></div>
-      </div>
-    </div>
-
-    <div class="pcollage reveal" data-d="2">
-      <figure class="pc-1"><img src="assets/img/projects/kitchen-glass-table.jpg" alt="Кухня Rich Kitchen"></figure>
-      <figure class="pc-2"><img src="assets/img/projects/bedroom-wardrobe-white.jpg" alt="Шкаф-купе Rich Kitchen"></figure>
-      <figure class="pc-3"><img src="assets/img/projects/living-tv-marble.jpg" alt="ТВ-зона Rich Kitchen"></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FILTERS (прилипают) ============ -->
-<div class="pfilters" id="pfilters">
-  <div class="wrap">
-    <button class="pfilter is-active" data-f="all"        data-ru="Все проекты"    data-uz="Barcha loyihalar">Все проекты</button>
-    <button class="pfilter"           data-f="kitchen"    data-ru="Кухни"          data-uz="Oshxonalar">Кухни</button>
-    <button class="pfilter"           data-f="wardrobe"   data-ru="Спальни · шкафы" data-uz="Yotoqxona · shkaflar">Спальни · шкафы</button>
-    <button class="pfilter"           data-f="living"     data-ru="Гостиные"       data-uz="Mehmonxonalar">Гостиные</button>
-    <button class="pfilter"           data-f="hallway"    data-ru="Прихожие"       data-uz="Yoʻlaklar">Прихожие</button>
-    <button class="pfilter"           data-f="commercial" data-ru="Коммерческие"   data-uz="Kommertsiyaviy">Коммерческие</button>
-  </div>
+<section class="pagehead"><div class="wrap"><h1 data-ru="Работы, которые уже стоят у&amp;nbsp;заказчиков" data-uz="Buyurtmachilarda turgan ishlarimiz">Работы, которые уже стоят у&nbsp;заказчиков</h1><p class="lead" data-ru="Каждое фото сделано на сданном объекте, в квартире или доме заказчика. Рядом образцы его цветов." data-uz="Har bir surat topshirilgan obyektda, buyurtmachining kvartirasi yoki uyida olingan. Yonida ranglari namunasi.">Каждое фото сделано на сданном объекте, в квартире или доме заказчика. Рядом образцы его цветов.</p></div></section>
+<div class="filters" id="pfilters"><div class="wrap" role="group" aria-label="Тип мебели"><button type="button" data-f="all" aria-pressed="true" class="is-active" data-ru="Все" data-uz="Barchasi">Все</button><button type="button" data-f="kitchen" aria-pressed="false" data-ru="Кухни" data-uz="Oshxonalar">Кухни</button><button type="button" data-f="wardrobe" aria-pressed="false" data-ru="Спальни и шкафы" data-uz="Yotoqxona va shkaflar">Спальни и шкафы</button><button type="button" data-f="living" aria-pressed="false" data-ru="Гостиные" data-uz="Mehmonxonalar">Гостиные</button><button type="button" data-f="hallway" aria-pressed="false" data-ru="Прихожие" data-uz="Yoʻlaklar">Прихожие</button><button type="button" data-f="commercial" aria-pressed="false" data-ru="Коммерческие" data-uz="Tijorat">Коммерческие</button></div></div>
+<div class="wrap"><div class="works" id="works"><button type="button" class="work" data-cat="kitchen" data-full="assets/img/projects/kitchen-glass-table.jpg"><img src="assets/img/projects/kitchen-glass-table.jpg" alt="Кухня со стеклянным столом" width="1600" height="900" fetchpriority=high><span class="work__cap"><span><b data-ru="Кухня со стеклянным столом" data-uz="Oynali stolli oshxona">Кухня со стеклянным столом</b><span class='small muted' data-ru="Светлые фасады, паркет ёлочкой" data-uz="Och fasadlar, archasimon parket">Светлые фасады, паркет ёлочкой</span></span><span class="tones" aria-hidden="true"><i style="--c:#C5ADA1"></i><i style="--c:#907364"></i><i style="--c:#5D3F31"></i></span></span></button><button type="button" class="work" data-cat="wardrobe" data-full="assets/img/projects/bedroom-wardrobe-white.jpg"><img src="assets/img/projects/bedroom-wardrobe-white.jpg" alt="Шкаф в спальню" width="900" height="1600" fetchpriority=high><span class="work__cap"><span><b data-ru="Шкаф в спальню" data-uz="Yotoqxona shkafi">Шкаф в спальню</b><span class='small muted' data-ru="Фрезерованные фасады" data-uz="Frezerlangan fasadlar">Фрезерованные фасады</span></span><span class="tones" aria-hidden="true"><i style="--c:#BDBBB6"></i><i style="--c:#A29991"></i><i style="--c:#7C7673"></i></span></span></button><button type="button" class="work" data-cat="kitchen" data-full="assets/img/v2/kitchen-original.webp"><img src="assets/img/v2/kitchen-original.webp" alt="Угловая кухня" width="1125" height="1362" fetchpriority=high><span class="work__cap"><span><b data-ru="Угловая кухня" data-uz="Burchakli oshxona">Угловая кухня</b><span class='small muted' data-ru="Скрытая подсветка" data-uz="Yashirin yoritish">Скрытая подсветка</span></span><span class="tones" aria-hidden="true"><i style="--c:#8B8D86"></i><i style="--c:#56514A"></i><i style="--c:#3A3531"></i></span></span></button><button type="button" class="work" data-cat="living" data-full="assets/img/projects/living-tv-marble.jpg"><img src="assets/img/projects/living-tv-marble.jpg" alt="ТВ-зона с мраморной вставкой" width="1280" height="720" loading=lazy><span class="work__cap"><span><b data-ru="ТВ-зона с мраморной вставкой" data-uz="Marmar qoʻshimchali TV-zona">ТВ-зона с мраморной вставкой</b><span class='small muted' data-ru="Шпон, открытые ниши, подсветка" data-uz="Shpon, ochiq tokchalar, yoritish">Шпон, открытые ниши, подсветка</span></span><span class="tones" aria-hidden="true"><i style="--c:#CAC4BC"></i><i style="--c:#937E6A"></i><i style="--c:#1D1919"></i></span></span></button><button type="button" class="work" data-cat="hallway" data-full="assets/img/projects/hallway-console-mirror.jpg"><img src="assets/img/projects/hallway-console-mirror.jpg" alt="Консоль с зеркалом" width="900" height="1600" loading=lazy><span class="work__cap"><span><b data-ru="Консоль с зеркалом" data-uz="Koʻzguli konsol">Консоль с зеркалом</b><span class='small muted' data-ru="Рифлёный фасад, металлические ножки" data-uz="Taram-taram fasad, metall oyoqlar">Рифлёный фасад, металлические ножки</span></span><span class="tones" aria-hidden="true"><i style="--c:#AB9D7F"></i><i style="--c:#877451"></i><i style="--c:#5C4729"></i></span></span></button><button type="button" class="work" data-cat="kitchen" data-full="assets/img/projects/kitchen-pendant-lights.jpg"><img src="assets/img/projects/kitchen-pendant-lights.jpg" alt="Компактная кухня" width="900" height="1600" loading=lazy><span class="work__cap"><span><b data-ru="Компактная кухня" data-uz="Ixcham oshxona">Компактная кухня</b><span class='small muted' data-ru="Чёрные подвесные светильники" data-uz="Qora osma chiroqlar">Чёрные подвесные светильники</span></span><span class="tones" aria-hidden="true"><i style="--c:#BCB1AF"></i><i style="--c:#978E8C"></i><i style="--c:#665853"></i></span></span></button><button type="button" class="work" data-cat="wardrobe" data-full="assets/img/projects/bedroom-bed-mattress.jpg"><img src="assets/img/projects/bedroom-bed-mattress.jpg" alt="Спальня под ключ" width="1600" height="900" loading=lazy><span class="work__cap"><span><b data-ru="Спальня под ключ" data-uz="Tayyor yotoqxona">Спальня под ключ</b><span class='small muted' data-ru="Кровать, матрас, тумбы" data-uz="Karavot, matras, tumbalar">Кровать, матрас, тумбы</span></span><span class="tones" aria-hidden="true"><i style="--c:#D4D2CC"></i><i style="--c:#AEAAA5"></i><i style="--c:#847C7A"></i></span></span></button><button type="button" class="work" data-cat="hallway" data-full="assets/img/projects/hallway-console-round.jpg"><img src="assets/img/projects/hallway-console-round.jpg" alt="Комплект в прихожую" width="900" height="1600" loading=lazy><span class="work__cap"><span><b data-ru="Комплект в прихожую" data-uz="Yoʻlak uchun toʻplam">Комплект в прихожую</b><span class='small muted' data-ru="Консоль и тумба, матовая эмаль" data-uz="Konsol va tumba, mat emal">Консоль и тумба, матовая эмаль</span></span><span class="tones" aria-hidden="true"><i style="--c:#B1A898"></i><i style="--c:#97917E"></i><i style="--c:#75614B"></i></span></span></button><button type="button" class="work" data-cat="living" data-full="assets/img/projects/dressing-table-shelves-a.jpg"><img src="assets/img/projects/dressing-table-shelves-a.jpg" alt="Столик с открытыми полками" width="900" height="1600" loading=lazy><span class="work__cap"><span><b data-ru="Столик с открытыми полками" data-uz="Ochiq tokchali stolcha">Столик с открытыми полками</b><span class='small muted' data-ru="Подсветка, молдинги" data-uz="Yoritish, moldinglar">Подсветка, молдинги</span></span><span class="tones" aria-hidden="true"><i style="--c:#DBDBDE"></i><i style="--c:#B8B8BF"></i><i style="--c:#8D8282"></i></span></span></button><button type="button" class="work" data-cat="commercial" data-full="assets/img/projects/commercial-orange-sinks.jpg"><img src="assets/img/projects/commercial-orange-sinks.jpg" alt="Умывальная зона" width="900" height="1600" loading=lazy class="crop"><span class="work__cap"><span><b data-ru="Умывальная зона" data-uz="Yuvinish zonasi">Умывальная зона</b><span class='small muted' data-ru="Крашеный МДФ, металлическая рама" data-uz="Boʻyalgan MDF, metall rama">Крашеный МДФ, металлическая рама</span></span><span class="tones" aria-hidden="true"><i style="--c:#AEB3B3"></i><i style="--c:#9D885B"></i><i style="--c:#C8501E"></i></span></span></button></div></div>
+<section class="order sec on-blue" id="contact"><div class="wrap">
+<div>
+<h2 data-ru="Сделаем и вам" data-uz="Sizga ham qilamiz">Сделаем и вам</h2>
+<p class="lead" data-ru="Понравилась работа с фото? Напишите какая, посчитаем похожую под ваш размер." data-uz="Suratdagi ish yoqdimi? Qaysi biri ekanini yozing, oʻlchamingizga moslab hisoblaymiz.">Понравилась работа с фото? Напишите какая, посчитаем похожую под ваш размер.</p>
+<ul class="info">
+<li><span data-ru="Телефон" data-uz="Telefon">Телефон</span><div><a class="row num" href="tel:+998903198638">+998 90 319-86-38</a></div></li>
+<li><span data-ru="Написать" data-uz="Yozish">Написать</span><div class="info__links"><a href="https://t.me/+998903198638" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/998903198638" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/bobur.abdumajidov2023" target="_blank" rel="noopener">Instagram</a></div></li>
+<li><span data-ru="Шоурум" data-uz="Shourum">Шоурум</span><a href="https://yandex.ru/maps/org/rich_kitchen/243747041936" target="_blank" rel="noopener" data-ru="Ташкент, Юнусабадский район, МСГ Янгитарнов" data-uz="Toshkent, Yunusobod tumani, Yangitarnov MFY">Ташкент, Юнусабадский район, МСГ Янгитарнов</a></li>
+<li><span data-ru="Часы" data-uz="Ish vaqti">Часы</span><div class="num" data-ru="Пн–Сб, 10:00–19:00" data-uz="Du–Sha, 10:00–19:00">Пн–Сб, 10:00–19:00</div></li>
+</ul>
 </div>
-
-<!-- ============ GALLERY (bento) ============ -->
-<section class="section gallery">
-  <div class="wrap">
-    <div class="bento" id="bento">
-
-      <!-- КУХНИ -->
-      <a class="pitem pitem--big" data-cat="kitchen" href="assets/img/projects/kitchen-glass-table.jpg">
-        <span class="pitem__tag">Кухня</span>
-        <img src="assets/img/projects/kitchen-glass-table.jpg" alt="Кухня со стеклянным столом — Rich Kitchen">
-        <div class="pitem__caption"><b>Кухня со стеклянным столом</b><span>светлые фасады · паркет ёлочкой</span></div>
-      </a>
-      <a class="pitem pitem--tall" data-cat="kitchen" href="assets/img/projects/kitchen-pendant-lights.jpg">
-        <span class="pitem__tag">Кухня</span>
-        <img src="assets/img/projects/kitchen-pendant-lights.jpg" alt="Компактная кухня со светильниками — Rich Kitchen">
-        <div class="pitem__caption"><b>Компактная кухня</b><span>минимализм · чёрные светильники</span></div>
-      </a>
-      <a class="pitem" data-cat="kitchen" href="assets/img/projects/kitchen-corner-led.jpg">
-        <span class="pitem__tag">Кухня</span>
-        <img src="assets/img/projects/kitchen-corner-led.jpg" alt="Угловая кухня со светодиодной подсветкой — Rich Kitchen">
-        <div class="pitem__caption"><b>Угловая кухня</b><span>скрытая LED-подсветка</span></div>
-      </a>
-
-      <!-- ГАРДЕРОБНЫЕ И СПАЛЬНИ -->
-      <a class="pitem pitem--wide" data-cat="wardrobe" href="assets/img/projects/bedroom-wardrobe-white.jpg">
-        <span class="pitem__tag">Гардеробная</span>
-        <img src="assets/img/projects/bedroom-wardrobe-white.jpg" alt="Белый шкаф-купе в спальню — Rich Kitchen">
-        <div class="pitem__caption"><b>Шкаф-купе в спальню</b><span>классика · фрезерованные фасады</span></div>
-      </a>
-      <a class="pitem" data-cat="wardrobe" href="assets/img/projects/bedroom-bed-mattress.jpg">
-        <span class="pitem__tag">Спальня</span>
-        <img src="assets/img/projects/bedroom-bed-mattress.jpg" alt="Спальня с кроватью и матрасом Rich Kitchen">
-        <div class="pitem__caption"><b>Спальня под ключ</b><span>кровать · матрас · тумбы</span></div>
-      </a>
-
-      <!-- ГОСТИНАЯ -->
-      <a class="pitem pitem--sq" data-cat="living" href="assets/img/projects/living-tv-marble.jpg">
-        <span class="pitem__tag">Гостиная</span>
-        <img src="assets/img/projects/living-tv-marble.jpg" alt="ТВ-зона с мраморной вставкой — Rich Kitchen">
-        <div class="pitem__caption"><b>ТВ-зона с мрамором</b><span>шпон · открытые ниши · подсветка</span></div>
-      </a>
-
-      <!-- ПРИХОЖИЕ И ЗОНЫ ХРАНЕНИЯ -->
-      <a class="pitem" data-cat="hallway" href="assets/img/projects/hallway-console-mirror.jpg">
-        <span class="pitem__tag">Прихожая</span>
-        <img src="assets/img/projects/hallway-console-mirror.jpg" alt="Консоль с круглым зеркалом — Rich Kitchen">
-        <div class="pitem__caption"><b>Консоль с зеркалом</b><span>рифлёный фасад · металлические ножки</span></div>
-      </a>
-      <a class="pitem" data-cat="hallway" href="assets/img/projects/hallway-console-round.jpg">
-        <span class="pitem__tag">Прихожая</span>
-        <img src="assets/img/projects/hallway-console-round.jpg" alt="Прихожая с рифлёным столиком — Rich Kitchen">
-        <div class="pitem__caption"><b>Комплект в прихожую</b><span>консоль + тумба · матовая эмаль</span></div>
-      </a>
-
-      <!-- ДЕТСКАЯ / ЗОНА С ПОЛКАМИ -->
-      <a class="pitem" data-cat="living" href="assets/img/projects/dressing-table-shelves-a.jpg">
-        <span class="pitem__tag">Стол с полками</span>
-        <img src="assets/img/projects/dressing-table-shelves-a.jpg" alt="Туалетный столик с подсветкой полок — Rich Kitchen">
-        <div class="pitem__caption"><b>Столик с открытыми полками</b><span>подсветка · молдинги</span></div>
-      </a>
-      <a class="pitem" data-cat="living" href="assets/img/projects/dressing-table-shelves-b.jpg">
-        <span class="pitem__tag">Стол с полками</span>
-        <img src="assets/img/projects/dressing-table-shelves-b.jpg" alt="Туалетный столик — второй ракурс — Rich Kitchen">
-        <div class="pitem__caption"><b>Тот же проект — детали</b><span>тёплый свет · геометрия</span></div>
-      </a>
-
-      <!-- КОММЕРЧЕСКИЙ ОБЪЕКТ -->
-      <a class="pitem pitem--wide" data-cat="commercial" href="assets/img/projects/commercial-orange-sinks.jpg">
-        <span class="pitem__tag">Коммерческий объект</span>
-        <img src="assets/img/projects/commercial-orange-sinks.jpg" alt="Умывальная зона в общественном здании — Rich Kitchen">
-        <div class="pitem__caption"><b>Умывальная зона</b><span>МДФ окраска · металлическая рама</span></div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA ============ -->
-<section class="pcta">
-  <div class="wrap">
-    <h2 data-ru="Понравилось? <em>Ваш проект</em> может стать следующим." data-uz="Yoqdimi? <em>Sizning loyihangiz</em> keyingisi boʻlishi mumkin.">Понравилось? <em>Ваш проект</em> может стать следующим.</h2>
-    <p data-ru="Бесплатный замер и консультация. Расскажем, покажем в шоуруме, посчитаем." data-uz="Bepul oʻlchov va konsultatsiya. Aytib beramiz, shourumda koʻrsatamiz, hisoblaymiz.">Бесплатный замер и консультация. Расскажем, покажем в шоуруме, посчитаем.</p>
-    <div class="pcta__actions">
-      <a href="index.html#contact" class="btn"><span data-ru="Оставить заявку" data-uz="Ariza qoldirish">Оставить заявку</span> <span class="arw">→</span></a>
-      <a href="tel:+998903198638" class="btn btn--outline">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;stroke:currentColor">
-          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.1z"/>
-        </svg>
-        <span>+998 90 319 86 38</span>
-      </a>
-    </div>
-  </div>
-</section>
-
+<form class="form" id="lead-form" novalidate>
+<div class="form__body" id="form-body" style="margin-top:0">
+<div><h3 data-ru="Заявка на мебель" data-uz="Mebel uchun ariza">Заявка на мебель</h3><p class="form__sub" data-ru="Перезвоним в течение 15 минут в рабочее время и назовём цену" data-uz="Ish vaqtida 15 daqiqa ichida qoʻngʻiroq qilib, narxini aytamiz">Перезвоним в течение 15 минут в рабочее время и назовём цену</p></div>
+<input class="trap" type="text" id="company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="field--row">
+<div class="field"><label for="name" data-ru="Имя" data-uz="Ism">Имя</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="phone" data-ru="Телефон" data-uz="Telefon">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+998 90 000 00 00"></div>
+</div>
+<div class="field"><label for="type" data-ru="Что нужно" data-uz="Nima kerak">Что нужно</label><select id="type" name="type"><option data-ru="Кухня" data-uz="Oshxona">Кухня</option><option data-ru="Гардеробная или шкаф" data-uz="Garderob yoki shkaf">Гардеробная или шкаф</option><option data-ru="Гостиная" data-uz="Mehmonxona">Гостиная</option><option data-ru="Прихожая" data-uz="Yoʻlak">Прихожая</option><option data-ru="Коммерческий объект" data-uz="Tijorat obyekti">Коммерческий объект</option></select></div>
+<div class="field"><label for="msg" data-ru="Комментарий, если есть" data-uz="Izoh boʻlsa">Комментарий, если есть</label><textarea id="msg" name="msg" placeholder="Например: как «Угловая кухня», 2,5 на 3 метра" data-ph-ru="Например: как «Угловая кухня», 2,5 на 3 метра" data-ph-uz="Masalan: «Burchakli oshxona» kabi, 2,5 ga 3 metr"></textarea></div>
+<label class="consent" id="consent-label"><input type="checkbox" id="consent" name="consent"><span><span data-ru="Согласен на обработку персональных данных" data-uz="Shaxsiy maʼlumotlarni qayta ishlashga roziman">Согласен на обработку персональных данных</span> <a href="privacy.html" target="_blank" rel="noopener" data-ru="Политика" data-uz="Siyosat">Политика</a></span></label>
+<button type="submit" class="btn btn--wide"><span data-ru="Отправить заявку" data-uz="Arizani yuborish">Отправить заявку</span></button>
+</div>
+<div class="form__ok" id="form-ok" style="padding-top:0"><h3 data-ru="Заявка отправлена" data-uz="Ariza yuborildi">Заявка отправлена</h3><p class="form__sub" data-ru="Скоро перезвоним. Если срочно, звоните сами" data-uz="Tez orada qoʻngʻiroq qilamiz. Shoshilinch boʻlsa, oʻzingiz qoʻngʻiroq qiling">Скоро перезвоним. Если срочно, звоните сами</p></div>
+</form>
+</div></section>
 </main>
-
-<!-- ============ LIGHTBOX ============ -->
-<div class="lb" id="lb" aria-hidden="true">
-  <button class="lb__x"    id="lbx"    aria-label="Закрыть">×</button>
-  <button class="lb__prev" id="lbprev" aria-label="Предыдущее">‹</button>
-  <button class="lb__next" id="lbnext" aria-label="Следующее">›</button>
-  <img class="lb__img" id="lbimg" alt="">
-  <div class="lb__cap" id="lbcap"></div>
-</div>
-
-<!-- CALL BUTTON -->
-<a class="igfab" href="https://instagram.com/bobur.abdumajidov2023" target="_blank" rel="noopener"
-   aria-label="Instagram Rich Kitchen">
-  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true">
-    <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>
-    <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
-  </svg>
-  <span class="igfab__tip">Instagram</span>
-</a>
-<a class="callfab" href="tel:+998903198638" aria-label="Позвонить +998 90 319 86 38">
-  <span class="callfab__ring" aria-hidden="true"></span>
-  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.1z"/>
-  </svg>
-</a>
-<button class="toTop" id="toTop" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
-
-<script src="js/main.js?v=22"></script>
-<script>
-/* ---------- Portfolio: фильтры + лайтбокс + клавиши ----------
-   Отдельный модуль, чтобы не раздувать общий main.js. */
-(function(){
-  const $  = (s,c=document)=>c.querySelector(s);
-  const $$ = (s,c=document)=>Array.from(c.querySelectorAll(s));
-
-  /* Фильтры */
-  const bento = $('#bento');
-  $('#pfilters').addEventListener('click', (e) => {
-    const b = e.target.closest('.pfilter'); if (!b) return;
-    $$('.pfilter').forEach(x => x.classList.toggle('is-active', x === b));
-    const f = b.dataset.f;
-    $$('.pitem', bento).forEach((it) => {
-      const show = f === 'all' || it.dataset.cat === f;
-      it.classList.toggle('is-hidden', !show);
-    });
-  });
-
-  /* Лайтбокс */
-  const lb    = $('#lb');
-  const lbimg = $('#lbimg');
-  const lbcap = $('#lbcap');
-  let items   = [];
-  let index   = 0;
-
-  const items$ = () => $$('.pitem:not(.pitem--empty)', bento).filter(el => !el.classList.contains('is-hidden'));
-  const open = (i) => {
-    items = items$();
-    if (!items.length) return;
-    index = (i + items.length) % items.length;
-    const el = items[index];
-    lbimg.src = el.getAttribute('href');
-    const cap = el.querySelector('.pitem__caption b');
-    lbcap.textContent = cap ? cap.textContent : '';
-    lb.classList.add('is-open');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
-  const close = () => {
-    lb.classList.remove('is-open');
-    lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
-
-  bento.addEventListener('click', (e) => {
-    const a = e.target.closest('.pitem'); if (!a) return;
-    if (a.classList.contains('pitem--empty')) return;
-    if (!a.getAttribute('href')) return;
-    e.preventDefault();
-    open(items$().indexOf(a));
-  });
-
-  $('#lbx').addEventListener('click', close);
-  $('#lbprev').addEventListener('click', () => open(index - 1));
-  $('#lbnext').addEventListener('click', () => open(index + 1));
-  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
-  document.addEventListener('keydown', (e) => {
-    if (!lb.classList.contains('is-open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft')  open(index - 1);
-    if (e.key === 'ArrowRight') open(index + 1);
-  });
-})();
-</script>
+<footer class="foot on-blue"><div class="wrap">
+<img src="assets/logo/richkitchen-cream.png" alt="Rich Kitchen" width="741" height="507" loading="lazy">
+<nav aria-label="Разделы внизу"><a href="index.html#catalog" data-ru="Мебель" data-uz="Mebel">Мебель</a><a href="matrasy.html" data-ru="Матрасы" data-uz="Matraslar">Матрасы</a><a href="reshetki.html" data-ru="Решётки и люки" data-uz="Panjara va lyuklar">Решётки и люки</a><a href="portfolio.html" data-ru="Портфолио" data-uz="Portfolio">Портфолио</a><a href="#contact" data-ru="Контакты" data-uz="Aloqa">Контакты</a></nav>
+<div class="foot__legal"><span>© <span id="year">2026</span> Rich Kitchen</span><a href="privacy.html" data-ru="Политика конфиденциальности" data-uz="Maxfiylik siyosati">Политика конфиденциальности</a></div>
+</div></footer>
+<div class="callbar"><a class="btn btn--line" href="tel:+998903198638" data-ru="Позвонить" data-uz="Qoʻngʻiroq">Позвонить</a><a class="btn" href="#contact" data-ru="Оставить заявку" data-uz="Ariza qoldirish">Оставить заявку</a></div>
+<button type="button" class="toTop" id="toTop" aria-label="Наверх"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+<div class="lb__top"><button type="button" id="lbx" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div class="lb__mid"><button type="button" id="lbprev" aria-label="Предыдущее фото"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div><img id="lbimg" alt=""></div><button type="button" id="lbnext" aria-label="Следующее фото"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<p class="lb__cap" id="lbcap"></p></div>
+<script src="js/main.js?v=ee9d7556"></script>
+<script src="js/site.js?v=c8ad1a93"></script>
 </body>
 </html>

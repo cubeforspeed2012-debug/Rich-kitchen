@@ -12,8 +12,11 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase REST endpoint
+      # Запрос к таблице leads доходит до самой базы (строки закрыты правилами
+      # доступа, ответ пустой). Если ответ не 200 — запуск падает, и GitHub
+      # присылает письмо: значит, проект уснул и форма не работает.
+      - name: Ping Supabase database
         run: |
-          curl -sS -o /dev/null -w "HTTP %{http_code}\n" \
-            "https://haxmubqjipkwgmeagezm.supabase.co/rest/v1/" \
+          curl -fsS --retry 3 --retry-delay 10 --max-time 60 -o /dev/null -w "HTTP %{http_code}\n" \
+            "https://haxmubqjipkwgmeagezm.supabase.co/rest/v1/leads?select=id&limit=1" \
             -H "apikey: sb_publishable_N9aZTyHKQY3D32SsDNibeg_7gB8ESB7"

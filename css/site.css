@@ -1,5 +1,5 @@
 /* =========================================================
-   Rich Kitchen — новый дизайн (черновик)
+   Rich Kitchen — стили сайта
 
    Синий взят из логотипа и работает большим полем, рядом —
    тёплые тона настоящих фасадов. Примета сайта — образец
@@ -82,9 +82,6 @@ h3{font-weight:500;font-size:clamp(20px,1.6vw,24px);line-height:1.25;letter-spac
 .link:hover svg{transform:translateX(3px)}
 svg.i{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- Полоса черновика ---------- */
-.draftbar{background:var(--ink);color:#C9D1E0;font-size:13px;line-height:20px;padding:6px var(--pad);text-align:center}
-
 /* ---------- Шапка ---------- */
 .nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid transparent;transition:border-color .16s var(--ease)}
 .nav.scrolled{border-color:var(--line)}
@@ -126,7 +123,7 @@ button.chip:hover{transform:translateY(-3px)}
 .tones i{width:16px;height:20px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(20,28,46,.14)}
 
 /* ---------- Первый экран ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--blue);color:#fff;min-height:min(calc(100svh - var(--head) - 32px),880px)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--blue);color:#fff;min-height:min(calc(100svh - var(--head)),880px)}
 .hero__text{display:flex;flex-direction:column;justify-content:center;padding:64px clamp(24px,4vw,72px) 72px max(var(--pad),calc((100vw - 1440px)/2 + var(--pad)))}
 .hero .lead{color:var(--on-blue-2);margin-top:24px;max-width:34em}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
@@ -309,6 +306,18 @@ button.chip:hover{transform:translateY(-3px)}
 .why p{margin-top:8px;color:var(--ink-2);font-size:16px;line-height:1.5}
 @media(max-width:940px){.why{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.why{grid-template-columns:1fr}}
+
+/* ---------- Политика ---------- */
+.legal>*{max-width:720px}
+.legal h1{font-size:clamp(32px,3.6vw,52px)}
+.legal h2{font-size:24px;line-height:1.25;letter-spacing:-.01em;margin:40px 0 12px}
+.legal p{margin-top:12px;color:var(--ink-2)}
+.legal ul{list-style:disc;padding-left:20px;margin-top:12px;color:var(--ink-2)}
+.legal li{margin-top:4px}
+.legal a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.legal__box{margin-top:40px;padding:24px 28px 28px;background:var(--mist);border-radius:var(--r-l)}
+.legal__box h2{margin-top:0}
+.legal__box strong{font-weight:500;color:var(--ink)}
 
 /* ---------- Решётки ---------- */
 .stage--grille{background:#E3D5C3}
