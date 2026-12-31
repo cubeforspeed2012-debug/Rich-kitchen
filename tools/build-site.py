@@ -9,6 +9,7 @@ js/site.js (примерка цвета, расчёт матраса, галер
 Запуск:  python3 tools/build-site.py
 """
 import hashlib
+import re
 from html import escape
 from pathlib import Path
 
@@ -492,7 +493,61 @@ def privacy():
             + header("legal") + f'<article class="wrap legal sec">{text}</article>' + footer("", "index.html#contact"))
 
 
+# ---------- Новогоднее оформление ----------
+# Пока собирается только черновиком: draft*.html. Основные страницы не меняются.
+DRAFTS = {"index.html": "draft.html", "portfolio.html": "draft-portfolio.html", "matrasy.html": "draft-matrasy.html", "reshetki.html": "draft-reshetki.html"}
+HELLO = ("С Новым 2027 годом", "Yangi 2027-yil muborak")
+SWAG = ('<picture class="swag" aria-hidden="true"><source media="(max-width:860px)" srcset="assets/img/ny/swag-mobile.webp" width="1200" height="485">'
+        '<img src="assets/img/ny/swag.webp" alt="" width="2880" height="660" fetchpriority="high"></picture>')
+SNOW = '<canvas class="snow" aria-hidden="true"></canvas>'
+
+
+def wish():
+    return f'''<section class="wish on-blue">{SNOW}
+<img class="wish__branch" src="assets/img/ny/branch.webp" alt="Еловая ветка с шарами и образцами фасадов" width="1600" height="1200" loading="lazy">
+<div class="wrap">{t("h2", "Пусть на&nbsp;кухне собираются все, кого вы&nbsp;любите", "Oshxonangizda sevganlaringiz jam boʻlsin")}
+{t("p", "Спасибо, что доверяете нам свой дом. Здоровья, тепла и&nbsp;щедрого стола в&nbsp;новом году.", "Uyingizni bizga ishonganingiz uchun rahmat. Yangi yilda sogʻliq, iliqlik va toʻkin dasturxon tilaymiz.", 'class="lead"')}
+{t("p", "Команда Rich Kitchen", "Rich Kitchen jamoasi", 'class="wish__sign"')}
+{t("a", "Обсудить проект на 2027 год", "2027-yil loyihasini muhokama qilish", 'class="btn btn--white" href="#contact"')}</div>
+</section>
+'''
+
+
+def newyear(html):
+    def sub(a, b, need=True):
+        nonlocal html
+        assert a in html or not need, a
+        html = html.replace(a, b, 1)
+
+    sub('<html lang="ru"', '<html class="ny" lang="ru"')
+    sub(ANALYTICS, "")
+    html = re.sub(r"<noscript><img src=\"https://mc.yandex.*?</noscript>\n?", "", html)
+    sub('<meta name="build"', '<meta name="robots" content="noindex">\n<meta name="build"')
+    sub("</head>", f'<link rel="stylesheet" href="css/ny.css?v={ver("css/ny.css")}">\n</head>')
+    bar = (f'<div class="ny-bar">{t("span", *HELLO, "data-ny-hello")}'
+           '<button type="button" id="ny-switch"></button></div>\n')
+    sub('<header class="nav"', bar + '<header class="nav"')
+    if '<section class="hero">' in html:
+        sub('<section class="hero">', '<section class="hero">' + SWAG)
+        sub('<div class="hero__text on-blue">', '<div class="hero__text on-blue">' + SNOW)
+    else:
+        sub('<section class="pagehead">', '<section class="pagehead">' + SWAG + SNOW)
+    if 'data-picker="kitchen"' in html:
+        html = re.sub(r'(data-picker="kitchen">\s*<div class="stage[^>]*>)', r'\1<span class="stage__night" aria-hidden="true"></span>', html, count=1)
+        assert "stage__night" in html
+        sub("<h1", t("p", *HELLO, 'class="ny-hello" data-ny-hello') + "<h1")
+        sub('<section class="sec" id="about">', wish() + '<section class="sec" id="about">')
+    sub('<script src="js/main.js', f'<script src="js/ny.js?v={ver("js/ny.js")}"></script>\n<script src="js/main.js')
+    for a, b in DRAFTS.items():
+        html = re.sub(rf'href="{re.escape(a)}(?=["#])', f'href="{b}', html)
+    return html
+
+
 if __name__ == "__main__":
     for name, fn in (("index.html", index), ("portfolio.html", portfolio), ("matrasy.html", mattress), ("reshetki.html", grilles), ("privacy.html", privacy)):
-        (ROOT / name).write_text(fn(), encoding="utf-8")
+        page = fn()
+        (ROOT / name).write_text(page, encoding="utf-8")
         print(name)
+        if name in DRAFTS:
+            (ROOT / DRAFTS[name]).write_text(newyear(page), encoding="utf-8")
+            print(DRAFTS[name])

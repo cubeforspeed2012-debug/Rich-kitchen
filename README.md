@@ -23,6 +23,10 @@ Rich-kitchen/
 └── assets/               # шрифт, логотип, фото
 ```
 
+Новогоднее оформление: `css/ny.css`, `js/ny.js`, картинки в `assets/img/ny/`
+(гирлянду рисуют `tools/ny-render.py` + `tools/ny-pack.py`, вечернюю кухню — `tools/ny-lights.py`).
+Пока оно только в черновике `draft*.html`.
+
 Поменяли текст или стили — запустите `python3 tools/build-site.py`.
 Прежний дизайн лежит в истории git, коммит `479acb2`.
 
