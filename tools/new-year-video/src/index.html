@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Madefor;src:url(fonts/madefor-cyrillic.woff2);font-weight:400 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Madefor;src:url(fonts/madefor-latin.woff2);font-weight:400 800;unicode-range:U+0000-00FF,U+02BB-02BC,U+2000-206F}
+*{margin:0;box-sizing:border-box}body{background:#000}#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Madefor;color:#fff3dc;text-align:center}
+canvas{display:block;width:1080px;height:1920px}
+.t{position:absolute;left:70px;right:70px;filter:drop-shadow(0 3px 18px rgba(4,10,32,.7));visibility:hidden}
+.w{display:inline-block;white-space:nowrap}.c{display:inline-block}
+.sm{font-size:62px;font-weight:500;color:#e3ebfb;letter-spacing:-.01em}
+.xl{font-size:158px;font-weight:600;line-height:1.0;letter-spacing:-.045em}
+.md{font-size:88px;font-weight:600;line-height:1.1;letter-spacing:-.035em}
+#year{position:absolute;left:0;right:0;top:1330px;font-size:190px;line-height:1;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:flex;justify-content:center;opacity:0;text-shadow:0 0 60px rgba(255,190,100,.25)}
+#roll{display:block}.win{display:block;height:1em;overflow:hidden;-webkit-mask:linear-gradient(transparent 0,#000 9%,#000 91%,transparent)}#roll b{display:block;font-weight:inherit;height:1em}
+</style><div id="stage">
+<div id="year"><span>202</span><span class="win"><span id="roll"><b>6</b><b>7</b></span></span></div>
+<div class="t sm" id="a1" style="top:1150px" data-in="5.1" data-out="7.75" data-st=".018">поздравляет вас</div>
+<div class="t xl" id="a2" style="top:1258px" data-in="5.35" data-out="7.8" data-st=".03">с Новым<br>годом!</div>
+<div class="t md" id="b1" style="top:1300px" data-in="8.6" data-out="11.35" data-st=".022">Пусть дома<br>будет тепло,<br>а на кухне вкусно</div>
+<div class="t xl" id="c1" style="top:1075px" data-in="12.7" data-out="99" data-st=".035">Счастливого<br>2027 года!</div>
+<div class="t sm" id="c2" style="top:1440px" data-in="13.7" data-out="99" data-st=".02">rich-kitchen.uz</div>
+</div><script src="bundle.js"></script>

@@ -1,0 +1,8 @@
+node_modules/
+frames/
+out/
+src/bundle.js
+*.wav
+*.mid
+package*.json
+*.mp4
