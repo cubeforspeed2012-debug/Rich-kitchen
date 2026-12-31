@@ -20,3 +20,4 @@ fi
 ffmpeg -y -v error -framerate 30 -i frames/%05d.jpg -i audio.wav -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" \
   -c:v libx264 -preset medium -crf 19 -maxrate 12M -bufsize 20M -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -c:a aac -b:a 192k -movflags +faststart rich-kitchen-2027.mp4
+# Открытки (пост 4:5 и сторис 9:16): node render.js card → out/card-post.png, out/card-story.png

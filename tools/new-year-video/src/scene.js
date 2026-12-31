@@ -8,7 +8,7 @@ import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import LETTERS from '../letters.json';
 
-const W=1080,H=1920;
+const W=1080,H=1920,Q=+(new URLSearchParams(location.search).get('q')||1); // Q=2 — открытка в двойном размере
 // ---------- время ----------
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const lerp=(a,b,k)=>a+(b-a)*k;
@@ -20,7 +20,7 @@ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const px=(x,y,z=0)=>new THREE.Vector3((x-W/2)/100,(H/2-y)/100,z);
 
 const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
-renderer.setSize(W,H,false);renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.0;
+renderer.setSize(W*Q,H*Q,false);renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.0;
 document.getElementById('stage').prepend(renderer.domElement);
 const scene=new THREE.Scene();
 const FOV=30,D=9.6/Math.tan(FOV/2*Math.PI/180);
@@ -56,7 +56,7 @@ bg.position.z=-40;{const h=2*(D+40)*Math.tan(FOV/2*Math.PI/180);bg.scale.set(h*W
 function points(n,{soft=.5,tex=0}={}){
   const g=new THREE.BufferGeometry();const P=new Float32Array(n*3),C=new Float32Array(n*4),S=new Float32Array(n);
   g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('c',new THREE.BufferAttribute(C,4));g.setAttribute('s',new THREE.BufferAttribute(S,1));
-  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{soft:{value:soft},k:{value:D*100}},
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{soft:{value:soft},k:{value:D*100*Q}},
    vertexShader:'attribute vec4 c;attribute float s;varying vec4 v;uniform float k;void main(){v=c;vec4 q=modelViewMatrix*vec4(position,1.);gl_PointSize=s*k/-q.z;gl_Position=projectionMatrix*q;}',
    fragmentShader:tex?'varying vec4 v;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.9,r)*(.55+.45*smoothstep(.55,.95,r));gl_FragColor=vec4(v.rgb*v.a*a,1.);}'
      :'varying vec4 v;uniform float soft;void main(){float r=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-r),soft);gl_FragColor=vec4(v.rgb*v.a*a,1.);}'});
@@ -190,7 +190,7 @@ const shock=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial
 shock.scale.setScalar(13);shock.position.z=-1;scene.add(shock);
 
 // ---------- пост ----------
-const rt=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:4});
+const rt=new THREE.WebGLRenderTarget(W*Q,H*Q,{type:THREE.HalfFloatType,samples:4});
 const comp=new EffectComposer(renderer,rt);comp.addPass(new RenderPass(scene,cam));
 // NaN/Inf в одном пикселе размытие свечения превращает в цветной блок: заменяем такие пиксели соседями и ограничиваем яркость
 comp.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -199,7 +199,7 @@ comp.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'vary
  void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(tDiffuse,0)-1;vec3 c=texelFetch(tDiffuse,p,0).rgb;
  if(bad(c)){vec3 s=vec3(0.);float n=0.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec3 q=texelFetch(tDiffuse,clamp(p+ivec2(x,y),ivec2(0),m),0).rgb;if(!bad(q)){s+=min(q,vec3(6.));n+=1.;}}c=n>0.?s/n:vec3(0.);}
  gl_FragColor=vec4(clamp(c,vec3(0.),vec3(6.)),1.);}`}));
-const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.42,.7,.92);comp.addPass(bloom);comp.addPass(new OutputPass());
+const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.42,.7,.92);comp.addPass(bloom);bloom.setSize(W,H);comp.addPass(new OutputPass());
 const fin=new ShaderPass({uniforms:{tDiffuse:{value:null},t:{value:0},fade:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'varying vec2 u;uniform sampler2D tDiffuse;uniform float t,fade;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t*3.7)*43758.5453);}void main(){vec3 c=texture2D(tDiffuse,u).rgb;vec2 q=(u-.5);c*=1.-.42*smoothstep(.30,.78,length(q*vec2(.9,1.)));c=c*fade+(h(gl_FragCoord.xy)+h(gl_FragCoord.xy+17.)-1.)*.011;gl_FragColor=vec4(c,1.);}'});
 comp.addPass(fin);
@@ -219,7 +219,7 @@ const MIN=[[0,-60],[1.0,-60],[2.0,-24]]; // градусы минутной ст
 function minute(t){ // разбег, затем три шага: тик, тик, тик, полночь
   if(t<1.95)return lerp(-150,-24,io(seg(t,.75,1.95)));
   const st=[[2.5,-18],[3.0,-12],[3.5,-6],[4.0,0]];let v=-24;for(const [a,x] of st){v=lerp(v,x,back(seg(t,a-.06,a+.12)))}return v}
-window.renderAt=async t=>{
+window.renderAt=async(t,card)=>{
   const ph=t; // камера еле заметно дышит
   cam.position.set(Math.sin(t*.35)*.55,Math.sin(t*.27+1)*.4,D-lerp(0,1.2,io(seg(t,0,4)))+1.2*io(seg(t,4,4.8)));cam.lookAt(0,0,0);
   scene.environmentRotation.set(Math.sin(t*.4)*.12,t<10?-.42+.06*t+.42*io(seg(t,5.6,7.2)):.12+.26*Math.sin((t-13.2)*.8),0);
@@ -271,6 +271,26 @@ window.renderAt=async t=>{
   bokehD.forEach((d,i)=>{const on=seg(t,4+d.on*.9,4.5+d.on*.9),pre=.10*seg(t,.2,1.5);const a=(pre+on*.9)*(.45+.55*(.5+.5*Math.sin(t*d.f*2+d.ph)))*.15;bokeh.set(i,d.x+Math.sin(t*.12+d.ph)*.3,d.y,d.z,d.s,d.w?1:.30,d.w?.50:.52,d.w?.13:1,a)});bokeh.up();
   snowD.forEach((d,i)=>{const hh=2*(D-d.z)*.268*1.12,ww=hh*W/H*1.2;let yy=((d.y-(t*d.v*1.5)/hh)%1+1)%1;snow.set(i,(d.x-.5)*ww+Math.sin(t*.9+d.ph)*d.am,(yy-.5)*hh,d.z,d.s,.86,.93,1,d.a*seg(t,0,.5))});snow.up();
   fin.uniforms.t.value=t%1;fin.uniforms.fade.value=out3(seg(t,0,.35));
-  text(t);comp.render();renderer.getContext().finish();
+  if(card)card(t);else text(t);comp.render();renderer.getContext().finish();
+};
+// ---------- открытка ----------
+function yearBall(col,r){
+  const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.font='700 330px Madefor';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.letterSpacing='-10px';x.fillText('2027',512,530);
+  x.lineWidth=9;x.strokeStyle='#fff';for(const y of[300,744]){x.beginPath();x.moveTo(0,y);x.lineTo(1024,y);x.stroke()}
+  const T=new THREE.CanvasTexture(c);T.anisotropy=8;const g=ball(col,r,.2),m=g.children[0].material;
+  m.onBeforeCompile=s=>{s.uniforms.yr={value:T};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D yr;float ym;').replace('#include <color_fragment>',`#include <color_fragment>
+    {vec3 vn=normalize(vNormal),vd=normalize(vViewPosition),ux=normalize(cross(vec3(0.,1.,0.),vd)),uy=cross(vd,ux);vec2 q=vec2(dot(vn,ux),dot(vn,uy));vec2 a=asin(clamp(q,-1.,1.))/1.5708;ym=texture2D(yr,.5+a*.72).a;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.72,.30),ym);}`)
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.66,.26)*.42*ym;')};
+  return g}
+let CB;
+const CARDS={post:{logo:[1.03,462],balls:[[118,806,.94],[952,778,1.0],[782,292,.34],[862,226,.24]]},
+             story:{logo:[1.03,650],balls:[[124,1010,.98],[950,975,1.04],[782,470,.36],[866,380,.26]]}};
+window.renderCard=async kind=>{const K=CARDS[kind];
+  document.getElementById('stage').className='card '+kind;document.querySelectorAll('.t').forEach(e=>e.style.visibility='hidden');$('year').style.display='none';
+  CB??=[yearBall('#1f4696',1),photoBall('k1.jpg',1),ball('#e9b969',1,.12),ball('#dfe8f7',1,.2)];
+  letters.forEach(m=>{m.material.color.set('#fff8ec');m.material.emissive.set('#fff0da');m.material.emissiveIntensity=.17});
+  await Promise.all(loads);
+  await renderAt(15.05,()=>{F.concat(B).forEach(b=>b.g.visible=false);const [k,y]=K.logo;logo.position.copy(px(540-(370.5-243.9)*k,y,.4));logo.scale.setScalar(k);logoIn.rotation.set(0,.05,0);logoIn.position.set(0,0,0);
+    K.balls.forEach(([x,y,r],i)=>{CB[i].position.copy(px(x,y-r*100,[.8,1.1,-.4,-.6][i]));CB[i].scale.setScalar(r)})});
 };
 window.ready=Promise.all([document.fonts.ready,...loads]).then(async()=>{await document.fonts.load('500 40px Madefor','Новый');await renderAt(9);await renderAt(14);return true});
