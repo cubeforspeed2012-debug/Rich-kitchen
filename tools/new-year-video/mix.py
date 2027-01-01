@@ -5,7 +5,13 @@ from scipy.signal import butter,sosfiltfilt,fftconvolve
 SR=48000
 rd=lambda f:wavfile.read(f)[1].astype(float)/32768
 v,m=rd(sys.argv[1]),rd(sys.argv[2]);L=len(m)
-PH=[(0.06,3.30,4.72),(3.56,6.98,8.32),(7.22,10.80,12.48)]  # начало и конец в записи → секунда ролика
+AT=(4.72,8.32,12.48)  # с какой секунды ролика звучит каждая фраза
+def phrases(v):  # режем запись на три фразы по двум самым длинным паузам
+    n=480;e=np.array([np.sqrt((v[i:i+n]**2).mean()) for i in range(0,len(v)-n,n)]);on=np.where(e>.012*max(1,e.max()/.2))[0];s0,s1=on[0],on[-1]+1
+    gaps=sorted(sorted(((on[k+1]-on[k],on[k],on[k+1]) for k in range(len(on)-1)),reverse=True)[:2],key=lambda g:g[1])
+    ed=[s0,gaps[0][1]+1,gaps[0][2],gaps[1][1]+1,gaps[1][2],s1]
+    return [(max(0,ed[2*k]*.01-.05),min(len(v)/SR,ed[2*k+1]*.01+.22),AT[k]) for k in range(3)]
+PH=phrases(v);print('фразы в записи',[(round(a,2),round(b,2)) for a,b,_ in PH])
 v=sosfiltfilt(butter(2,85,'high',fs=SR,output='sos'),v)
 v=v+.35*sosfiltfilt(butter(1,[2500,6500],'band',fs=SR,output='sos'),v)  # разборчивость
 env=np.sqrt(fftconvolve(v**2,np.ones(1440)/1440,'same').clip(0))+1e-5   # мягкая компрессия 2.2:1 выше −22 дБ

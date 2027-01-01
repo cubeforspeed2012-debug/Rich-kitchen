@@ -8,7 +8,8 @@ import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import LETTERS from '../letters.json';
 
-const W=1080,H=1920,Q=+(new URLSearchParams(location.search).get('q')||1); // Q=2 — открытка в двойном размере
+const PRM=new URLSearchParams(location.search),LANG=PRM.get('lang')||'ru',LAYER=PRM.get('layer'); // layer: base — фон без надписей, text — только надписи
+const W=1080,H=1920,Q=+(PRM.get('q')||1); // Q=2 — открытка в двойном размере
 // ---------- время ----------
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const lerp=(a,b,k)=>a+(b-a)*k;
@@ -208,6 +209,13 @@ comp.addPass(fin);
 const $=id=>document.getElementById(id);
 function split(el){const words=el.innerHTML.split(/(<br>)/);el.innerHTML='';const cs=[];words.forEach(w=>{if(w==='<br>'){el.append(document.createElement('br'));return}
   w.split(' ').forEach((x,j,A)=>{const s=document.createElement('span');s.className='w';[...x].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;s.append(c);cs.push(c)});el.append(s);if(j<A.length-1)el.append(' ')})});return cs}
+// надписи: ru берётся из index.html, остальные отсюда
+const TXT={
+  en:{a1:'wishes you a',a2:'Happy<br>New Year!',b1:'May your home be warm<br>and your kitchen<br>full of flavor',c1:'Here’s to a<br>great 2027!'},
+  uz:{a1:'sizni tabriklaydi',a2:'Yangi yil<br>muborak!',b1:'Uyingizda iliqlik,<br>oshxonangizda<br>toʻkinlik boʻlsin',c1:'2027-yil baxt<br>keltirsin!'}};
+document.documentElement.lang=LANG;for(const k in TXT[LANG]||{})$(k).innerHTML=TXT[LANG][k];
+if(LAYER==='text'){document.body.style.background='transparent';renderer.domElement.style.visibility='hidden';$('year').style.display='none'}
+if(LAYER==='base')document.querySelectorAll('.t').forEach(e=>e.style.display='none');
 const TX={};document.querySelectorAll('[data-in]').forEach(e=>{TX[e.id]={cs:split(e),a:+e.dataset.in,b:+e.dataset.out,st:+(e.dataset.st||.03),e}});
 function text(t){for(const k in TX){const {cs,a,b,st,e}=TX[k];const o=1-seg(t,b,b+.35);e.style.visibility=t>=a&&o>0?'visible':'hidden';if(t<a||o<=0)continue;e.style.opacity=o;e.style.transform=`translateY(${-in3(1-o)*30}px)`;
   cs.forEach((c,i)=>{const q=out5(seg(t,a+i*st,a+i*st+.75));c.style.opacity=seg(t,a+i*st,a+i*st+.35);c.style.transform=`translateY(${(1-q)*.55}em)`;c.style.filter=q<.97?`blur(${(1-q)*8}px)`:'none'})}
@@ -220,6 +228,7 @@ function minute(t){ // разбег, затем три шага: тик, тик,
   if(t<1.95)return lerp(-150,-24,io(seg(t,.75,1.95)));
   const st=[[2.5,-18],[3.0,-12],[3.5,-6],[4.0,0]];let v=-24;for(const [a,x] of st){v=lerp(v,x,back(seg(t,a-.06,a+.12)))}return v}
 window.renderAt=async(t,card)=>{
+  if(LAYER==='text'){text(t);return}
   const ph=t; // камера еле заметно дышит
   cam.position.set(Math.sin(t*.35)*.55,Math.sin(t*.27+1)*.4,D-lerp(0,1.2,io(seg(t,0,4)))+1.2*io(seg(t,4,4.8)));cam.lookAt(0,0,0);
   scene.environmentRotation.set(Math.sin(t*.4)*.12,t<10?-.42+.06*t+.42*io(seg(t,5.6,7.2)):.12+.26*Math.sin((t-13.2)*.8),0);

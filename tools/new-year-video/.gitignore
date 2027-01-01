@@ -6,3 +6,8 @@ src/bundle.js
 *.mid
 package*.json
 *.mp4
+base/
+t_*/
+c_*/
+voice/
+blank.png

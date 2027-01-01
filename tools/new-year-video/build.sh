@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Новогодний ролик Rich Kitchen: кадры (three.js) + музыка (fluidsynth) → mp4
-# Запуск: ./build.sh [голос.mp3]. Тайминг фраз голоса задан в mix.py (PH)
+# Запуск: ./build.sh [голос.mp3]. Тайминг фраз голоса задан в mix.py (AT)
 # Нужны: node + playwright, python3 (numpy, scipy, mido), ffmpeg, fluidsynth, fluid-soundfont-gm
 set -euo pipefail
 [ $# -gt 0 ] && VOICE="$(realpath "$1")"
