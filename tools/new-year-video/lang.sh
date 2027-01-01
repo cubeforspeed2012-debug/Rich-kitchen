@@ -13,7 +13,7 @@ for i in $(seq 0 524); do n=$(printf %05d $i)
   if [ -f base/$n.jpg ]; then ln -s ../base/$n.jpg $d/$n.jpg; else ln -s ../frames/$n.jpg $d/$n.jpg; fi
   if [ -f t_$L/$n.png ]; then ln -s ../t_$L/$n.png $d/$n.png; else ln -s ../blank.png $d/$n.png; fi; done
 A=audio.wav
-if [ $# -gt 1 ]; then ffmpeg -y -v error -i "$V" -ac 1 -ar 48000 voice/$L.wav; python3 mix.py voice/$L.wav audio.wav voice/mix_$L.wav
+if [ $# -gt 1 ]; then ffmpeg -y -v error -i "$V" -ac 1 -ar 48000 voice/$L.wav; python3 mix.py voice/$L.wav audio.wav voice/mix_$L.wav $L
   ffmpeg -y -v error -i voice/mix_$L.wav -af loudnorm=I=-15:TP=-2:LRA=11 -ar 48000 voice/final_$L.wav; A=voice/final_$L.wav; fi
 ffmpeg -y -v error -framerate 30 -i $d/%05d.jpg -framerate 30 -i $d/%05d.png -i $A \
   -filter_complex "[0:v]format=gbrp[b];[1:v]format=gbrap[t];[b][t]overlay=format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map "[v]" -map 2:a \
