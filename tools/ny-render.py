@@ -255,15 +255,21 @@ if kind == "swag":          # шире экрана, стык на границ�
             chip(x, top - .4, hang, .66, CHIPS[k], R.uniform(-.07, .07))
         else:
             ball(x, top - .4, hang - .16, R.uniform(.19, .25), BALLS[k % 4])
-elif kind == "mobile":
-    W, H, res = 5.2, 2.1, (1200, 485)
+elif kind == "mobile":      # телефон: рамка по бокам, середина кадра свободна
+    W, H, res = 3.9, 2.6, (1170, 780)
     top = H / 2
-    strand(scallop(-3, 3, top - .1, .3), 74, .72, 1, 13)
-    for x, k, f, z in ((-2.05, 0, 0, .95), (-1.2, 2, 1, .72), (-.35, 1, 0, 1.18), (.55, 5, 1, .8), (1.35, 2, 0, 1.0), (2.1, 1, 1, .66)):
-        if f:
-            chip(x, top - .35, top - z, .66, CHIPS[k], R.uniform(-.06, .06))
-        else:
-            ball(x, top - .35, top - z, .23, BALLS[k])
+    strand(scallop(-2.4, 2.4, top - .5, -.42), 58, .66, 1, 11)
+    for sx in (-1, 1):
+        for i in range(15):
+            a = R.uniform(math.pi * 1.05, math.pi * 1.95)
+            add_twig(Vector((sx * R.uniform(1.55, 2.05), R.uniform(-.2, .1), top - R.uniform(.05, .35))),
+                     Vector((math.cos(a) * .8 - sx * .15, -.35, math.sin(a))), R.uniform(.62, .85))
+    chip(-1.6, top - .4, top - .98, .72, CHIPS[2], .06)
+    ball(-1.32, top - .4, top - 1.9, .26, BALLS[0], -.7)
+    ball(-1.0, top - .4, top - .98, .13, BALLS[3])
+    ball(1.08, top - .4, top - 1.06, .16, BALLS[2])
+    chip(1.55, top - .4, top - 1.16, .82, CHIPS[1], -.05)
+    ball(1.24, top - .4, top - 1.72, .17, BALLS[1], -.72)
 else:                       # большая ветка для поздравления, растёт из правого верхнего угла
     W, H, res = 8, 6, (1600, 1200)
 

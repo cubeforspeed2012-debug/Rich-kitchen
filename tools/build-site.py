@@ -494,10 +494,12 @@ def privacy():
 
 
 # ---------- Новогоднее оформление ----------
-# Пока собирается только черновиком: draft*.html. Основные страницы не меняются.
-DRAFTS = {"index.html": "draft.html", "portfolio.html": "draft-portfolio.html", "matrasy.html": "draft-matrasy.html", "reshetki.html": "draft-reshetki.html"}
+# Включается само до конца 14 января 2027 по Ташкенту. Чтобы убрать совсем,
+# достаточно удалить имена страниц из FESTIVE и пересобрать.
+FESTIVE = ("index.html", "portfolio.html", "matrasy.html", "reshetki.html")
+NY_ON = '<script>if(Date.now()<Date.UTC(2027,0,14,19))document.documentElement.className+=" ny";</script>'
 HELLO = ("С Новым 2027 годом", "Yangi 2027-yil muborak")
-SWAG = ('<picture class="swag" aria-hidden="true"><source media="(max-width:860px)" srcset="assets/img/ny/swag-mobile.webp" width="1200" height="485">'
+SWAG = ('<picture class="swag" aria-hidden="true"><source media="(max-width:860px)" srcset="assets/img/ny/swag-mobile.webp" width="1170" height="780">'
         '<img src="assets/img/ny/swag.webp" alt="" width="2880" height="660" fetchpriority="high"></picture>')
 SNOW = '<canvas class="snow" aria-hidden="true"></canvas>'
 
@@ -519,10 +521,7 @@ def newyear(html):
         assert a in html or not need, a
         html = html.replace(a, b, 1)
 
-    sub('<html lang="ru"', '<html class="ny" lang="ru"')
-    sub(ANALYTICS, "")
-    html = re.sub(r"<noscript><img src=\"https://mc.yandex.*?</noscript>\n?", "", html)
-    sub('<meta name="build"', '<meta name="robots" content="noindex">\n<meta name="build"')
+    sub('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + NY_ON)
     sub("</head>", f'<link rel="stylesheet" href="css/ny.css?v={ver("css/ny.css")}">\n</head>')
     bar = (f'<div class="ny-bar">{t("span", *HELLO, "data-ny-hello")}'
            '<button type="button" id="ny-switch"></button></div>\n')
@@ -538,16 +537,11 @@ def newyear(html):
         sub("<h1", t("p", *HELLO, 'class="ny-hello" data-ny-hello') + "<h1")
         sub('<section class="sec" id="about">', wish() + '<section class="sec" id="about">')
     sub('<script src="js/main.js', f'<script src="js/ny.js?v={ver("js/ny.js")}"></script>\n<script src="js/main.js')
-    for a, b in DRAFTS.items():
-        html = re.sub(rf'href="{re.escape(a)}(?=["#])', f'href="{b}', html)
     return html
 
 
 if __name__ == "__main__":
     for name, fn in (("index.html", index), ("portfolio.html", portfolio), ("matrasy.html", mattress), ("reshetki.html", grilles), ("privacy.html", privacy)):
         page = fn()
-        (ROOT / name).write_text(page, encoding="utf-8")
+        (ROOT / name).write_text(newyear(page) if name in FESTIVE else page, encoding="utf-8")
         print(name)
-        if name in DRAFTS:
-            (ROOT / DRAFTS[name]).write_text(newyear(page), encoding="utf-8")
-            print(DRAFTS[name])

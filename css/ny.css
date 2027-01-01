@@ -44,15 +44,43 @@
 
 @media(max-width:1100px){.wish__branch{right:-120px}}
 @media(max-width:860px){
-  .ny .swag{left:0;width:100%;transform:none}
-  .ny .hero{min-height:0}
-  .ny .hero__text{padding-top:calc(40.4vw + 8px);padding-bottom:40px}
-  .ny .pagehead{padding-top:calc(40.4vw + 16px)}
-  .ny [data-picker="kitchen"] .stage img,.ny .stage__night{object-position:50% 22%;background-position:50% 22%}
-  .wish__branch{position:relative;right:auto;display:block;height:auto;width:100%}
-  .wish .wrap{min-height:0;padding-block:16px 64px}
+  /* Телефон: сначала фото с огнями, текст вырастает из него */
+  .ny .swag{left:0;width:100%;transform:none;filter:drop-shadow(0 10px 10px rgba(10,18,42,.4))}
+  .ny .hero{display:flex;flex-direction:column;min-height:0}
+  .ny .hero__view{display:contents}
+  .ny .stage{order:1;width:100%;aspect-ratio:1/1.18;margin-bottom:-1px}
+  /* образцы лежат на нижней кромке фото: нажал и сразу видно */
+  .ny .tray,.ny .calc .tabs{order:2;position:relative;z-index:4}
+  .ny .tray{margin-top:-36vw;padding:20vw var(--pad) 0;gap:12px 24px;color:#fff;background:linear-gradient(rgba(38,73,138,0),var(--blue) 34vw)}
+  .ny .tray .small,.ny .tray .link{color:var(--on-blue-2)}
+  .ny .tray .link{color:#fff}
+  .ny .tray .chip[aria-pressed="true"]{box-shadow:0 0 0 2px var(--blue),0 0 0 4px #fff}
+  .ny .hero__text{order:3;z-index:4;padding:24px var(--pad) 40px}
+  .ny .calc{display:contents}
+  .ny .calc .tabs{margin:-28vw var(--pad) 0}
+  .ny .calc__row,.ny .calc>.link{order:4;width:100%;background:#fff;color:var(--ink);padding:24px var(--pad) 0}
+  .ny .calc>.link{margin-top:0!important;padding-block:12px 28px;color:var(--blue)}
+  .ny .hero .lead{margin-top:16px}
+  .ny .hero__cta{margin-top:28px}
+  .ny .ny-hello,.ny .tray__name span{display:none} /* поздравление уже есть в полоске */
+  .ny [data-picker="kitchen"] .stage img{object-position:42% 0}
+  .ny .stage__night{background-position:42% 0}
+
+  /* матрас и решётка целиком, под гирляндой */
+  .ny .stage--bed,.ny .stage--grille{aspect-ratio:1/1.24}
+  .ny .stage--bed::after,.ny .stage--grille::after{content:"";position:absolute;inset:auto 0 0;height:36vw;background:linear-gradient(rgba(38,73,138,0),var(--blue) 92%)}
+  .ny .stage--bed{background:linear-gradient(#CDB79F,#D9C6AF 70%,var(--blue))}
+  .ny .stage--grille{background:linear-gradient(#E3D5C3 70%,var(--blue))}
+  .ny .stage--bed img,.ny .stage--grille img{top:25vw;height:70vw;-webkit-mask-image:linear-gradient(transparent,#000 18% 84%,transparent);mask-image:linear-gradient(transparent,#000 18% 84%,transparent)}
+
+  .ny .pagehead{padding-top:56vw;padding-bottom:40px}
+
+  .wish__branch{position:relative;right:auto;display:block;height:auto;width:124%;margin-left:-24%}
+  .wish .wrap{min-height:0;padding-block:8px 64px}
 }
 @media(max-width:520px){.ny .ny-bar{justify-content:space-between;font-size:14px}.ny-bar button span{display:none}}
+@media(max-width:370px){.ny .ny-bar{font-size:13px}.ny .tray .chip{width:38px;height:50px}}
+@media(min-width:600px) and (max-width:860px){.ny .stage{aspect-ratio:1/1}.ny .tray__chips{justify-content:start;gap:12px}.ny .tray{margin-top:-20vw;padding-top:8vw;background:linear-gradient(rgba(38,73,138,0),var(--blue) 19vw)}}
 
 @media(prefers-reduced-motion:no-preference){
   /* гирлянду один раз опускают на место */

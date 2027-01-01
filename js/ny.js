@@ -2,8 +2,12 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  if (!root.classList.contains("ny")) return;
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  /* праздники прошли: класс ny не ставится (см. скрипт в <head>), убираем лишнее */
+  if (!root.classList.contains("ny")) {
+    $$(".ny-bar,.swag,.snow,.stage__night,.ny-hello,.wish").forEach(function (el) { el.remove(); });
+    return;
+  }
   var KEY = "rk-ny-off";
 
   /* До полуночи по Ташкенту — «с наступающим», после — «с Новым годом» */

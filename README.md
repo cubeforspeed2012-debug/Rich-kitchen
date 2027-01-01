@@ -25,7 +25,8 @@ Rich-kitchen/
 
 Новогоднее оформление: `css/ny.css`, `js/ny.js`, картинки в `assets/img/ny/`
 (гирлянду рисуют `tools/ny-render.py` + `tools/ny-pack.py`, вечернюю кухню — `tools/ny-lights.py`).
-Пока оно только в черновике `draft*.html`.
+Включено на основных страницах и само выключается после 14 января 2027
+(`FESTIVE` и `NY_ON` в `tools/build-site.py`).
 
 Поменяли текст или стили — запустите `python3 tools/build-site.py`.
 Прежний дизайн лежит в истории git, коммит `479acb2`.
